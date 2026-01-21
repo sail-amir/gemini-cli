@@ -4,12 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  addMemory,
-  listMemoryFiles,
-  refreshMemory,
-  showMemory,
-} from '@google/gemini-cli-core';
+import { addMemory, listMemoryFiles, showMemory } from '../../../core/src/commands/memory.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   AddMemoryCommand,
@@ -19,11 +14,9 @@ import {
   ShowMemoryCommand,
 } from './memory.js';
 import type { CommandContext } from './types.js';
-import type {
-  AnyDeclarativeTool,
-  Config,
-  ToolRegistry,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { ToolRegistry } from '../../../core/src/tools/tool-registry.js';
+import type { AnyDeclarativeTool } from '../../../core/src/tools/tools.js';
 
 // Mock the core functions
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { enableMouseEvents, disableMouseEvents } from '@google/gemini-cli-core';
+import { enableMouseEvents, disableMouseEvents } from '../../../../core/src/utils/terminal.js';
 import {
   SGR_MOUSE_REGEX,
   X11_MOUSE_REGEX,

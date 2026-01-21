@@ -7,10 +7,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { TerminalCapabilityManager } from './terminalCapabilityManager.js';
 import { EventEmitter } from 'node:events';
-import {
-  enableKittyKeyboardProtocol,
-  enableModifyOtherKeys,
-} from '@google/gemini-cli-core';
+import { enableKittyKeyboardProtocol, enableModifyOtherKeys } from '../../../../core/src/utils/terminal.js';
 
 // Mock fs
 vi.mock('node:fs', () => ({

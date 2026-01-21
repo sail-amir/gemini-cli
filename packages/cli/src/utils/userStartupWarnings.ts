@@ -7,7 +7,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { homedir } from '@google/gemini-cli-core';
+import { homedir } from '../../../core/src/index.js';
 import type { Settings } from '../config/settingsSchema.js';
 import {
   isFolderTrustEnabled,

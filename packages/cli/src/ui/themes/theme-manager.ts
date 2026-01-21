@@ -25,7 +25,8 @@ import { ANSI } from './ansi.js';
 import { ANSILight } from './ansi-light.js';
 import { NoColorTheme } from './no-color.js';
 import process from 'node:process';
-import { debugLogger, homedir } from '@google/gemini-cli-core';
+import { homedir } from '../../../../core/src/index.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 
 export interface ThemeDisplay {
   name: string;

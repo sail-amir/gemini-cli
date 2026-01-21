@@ -6,10 +6,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import {
-  type MCPServerConfig,
-  type ExtensionInstallMetadata,
-} from '@google/gemini-cli-core';
+import type { MCPServerConfig, ExtensionInstallMetadata } from '../../../core/src/config/config.js';
 import {
   EXTENSIONS_CONFIG_FILENAME,
   INSTALL_METADATA_FILENAME,

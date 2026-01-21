@@ -15,7 +15,8 @@ import {
 } from 'vitest';
 import { renderHook } from '../../test-utils/render.js';
 import { useAuthCommand, validateAuthMethodWithSettings } from './useAuth.js';
-import { AuthType, type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
 import { AuthState } from '../types.js';
 import type { LoadedSettings } from '../../config/settings.js';
 import { waitFor } from '../../test-utils/async.js';

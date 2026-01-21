@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { debugLogger } from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import { useState, useCallback } from 'react';
 
 interface Logger {

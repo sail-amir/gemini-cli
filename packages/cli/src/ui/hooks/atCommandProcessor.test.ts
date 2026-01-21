@@ -7,16 +7,14 @@
 import type { Mock } from 'vitest';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { handleAtCommand } from './atCommandProcessor.js';
-import type { Config, DiscoveredMCPResource } from '@google/gemini-cli-core';
-import {
-  FileDiscoveryService,
-  GlobTool,
-  ReadManyFilesTool,
-  StandardFileSystemService,
-  ToolRegistry,
-  COMMON_IGNORE_PATTERNS,
-  // DEFAULT_FILE_EXCLUDES,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { DiscoveredMCPResource } from '../../../../core/src/resources/resource-registry.js';
+import { FileDiscoveryService } from '../../../../core/src/services/fileDiscoveryService.js';
+import { StandardFileSystemService } from '../../../../core/src/services/fileSystemService.js';
+import { GlobTool } from '../../../../core/src/tools/glob.js';
+import { ReadManyFilesTool } from '../../../../core/src/tools/read-many-files.js';
+import { ToolRegistry } from '../../../../core/src/tools/tool-registry.js';
+import { COMMON_IGNORE_PATTERNS } from '../../../../core/src/utils/ignorePatterns.js';
 import * as core from '@google/gemini-cli-core';
 import * as os from 'node:os';
 import { ToolCallStatus } from '../types.js';

@@ -8,10 +8,8 @@ import { StreamingState } from '../types.js';
 import { useTimer } from './useTimer.js';
 import { usePhraseCycler } from './usePhraseCycler.js';
 import { useState, useEffect, useRef } from 'react';
-import {
-  getDisplayString,
-  type RetryAttemptPayload,
-} from '@google/gemini-cli-core';
+import { getDisplayString } from '../../../../core/src/config/models.js';
+import type { RetryAttemptPayload } from '../../../../core/src/utils/events.js';
 
 export const useLoadingIndicator = (
   streamingState: StreamingState,

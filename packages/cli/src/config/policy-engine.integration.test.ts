@@ -5,11 +5,8 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import {
-  ApprovalMode,
-  PolicyDecision,
-  PolicyEngine,
-} from '@google/gemini-cli-core';
+import { ApprovalMode, PolicyDecision } from '../../../core/src/index.js';
+import { PolicyEngine } from '../../../core/src/policy/policy-engine.js';
 import { createPolicyEngineConfig } from './policy.js';
 import type { Settings } from './settings.js';
 

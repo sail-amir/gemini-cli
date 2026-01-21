@@ -20,14 +20,10 @@ import { cleanup } from 'ink-testing-library';
 import { act, useContext, type ReactElement } from 'react';
 import { AppContainer } from './AppContainer.js';
 import { SettingsContext } from './contexts/SettingsContext.js';
-import {
-  type Config,
-  makeFakeConfig,
-  CoreEvent,
-  type UserFeedbackPayload,
-  type ResumedSessionData,
-  AuthType,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { AuthType } from '../../../core/src/core/contentGenerator.js';
+import type { ResumedSessionData } from '../../../core/src/services/chatRecordingService.js';
+import { CoreEvent, type UserFeedbackPayload } from '../../../core/src/utils/events.js';
 
 // Mock coreEvents
 const mockCoreEvents = vi.hoisted(() => ({
@@ -176,12 +172,9 @@ import { useHookDisplayState } from './hooks/useHookDisplayState.js';
 import { useKeypress, type Key } from './hooks/useKeypress.js';
 import { measureElement } from 'ink';
 import { useTerminalSize } from './hooks/useTerminalSize.js';
-import {
-  ShellExecutionService,
-  writeToStdout,
-  enableMouseEvents,
-  disableMouseEvents,
-} from '@google/gemini-cli-core';
+import { ShellExecutionService } from '../../../core/src/services/shellExecutionService.js';
+import { writeToStdout } from '../../../core/src/utils/stdio.js';
+import { enableMouseEvents, disableMouseEvents } from '../../../core/src/utils/terminal.js';
 import { type ExtensionManager } from '../config/extension-manager.js';
 
 describe('AppContainer State Management', () => {

@@ -7,7 +7,8 @@
  */
 
 import { main } from './src/gemini.js';
-import { FatalError, writeToStderr } from '@google/gemini-cli-core';
+import { FatalError } from '../core/src/utils/errors.js';
+import { writeToStderr } from '../core/src/utils/stdio.js';
 import { runExitCleanup } from './src/utils/cleanup.js';
 
 // --- Global Entry Point ---

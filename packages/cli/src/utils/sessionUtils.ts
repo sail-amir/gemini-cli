@@ -4,15 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  ConversationRecord,
-  MessageRecord,
-} from '@google/gemini-cli-core';
-import {
-  partListUnionToString,
-  SESSION_FILE_PREFIX,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { ConversationRecord, MessageRecord } from '../../../core/src/services/chatRecordingService.js';
+import { partListUnionToString } from '../../../core/src/core/geminiRequest.js';
+import { SESSION_FILE_PREFIX } from '../../../core/src/services/chatRecordingService.js';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { stripUnsafeCharacters } from '../ui/utils/textUtils.js';

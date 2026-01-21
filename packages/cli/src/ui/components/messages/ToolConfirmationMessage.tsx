@@ -9,15 +9,11 @@ import { useEffect, useState, useMemo } from 'react';
 import { Box, Text } from 'ink';
 import { DiffRenderer } from './DiffRenderer.js';
 import { RenderInline } from '../../utils/InlineMarkdownRenderer.js';
-import type {
-  ToolCallConfirmationDetails,
-  Config,
-} from '@google/gemini-cli-core';
-import {
-  IdeClient,
-  ToolConfirmationOutcome,
-  hasRedirection,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../../core/src/config/config.js';
+import type { ToolCallConfirmationDetails } from '../../../../../core/src/tools/tools.js';
+import { IdeClient } from '../../../../../core/src/ide/ide-client.js';
+import { ToolConfirmationOutcome } from '../../../../../core/src/tools/tools.js';
+import { hasRedirection } from '../../../../../core/src/utils/shell-utils.js';
 import type { RadioSelectItem } from '../shared/RadioButtonSelect.js';
 import { RadioButtonSelect } from '../shared/RadioButtonSelect.js';
 import { MaxSizedBox, MINIMUM_MAX_HEIGHT } from '../shared/MaxSizedBox.js';

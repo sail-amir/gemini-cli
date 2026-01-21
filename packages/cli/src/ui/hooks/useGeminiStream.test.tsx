@@ -21,23 +21,18 @@ import type {
   TrackedWaitingToolCall,
 } from './useToolScheduler.js';
 import { useToolScheduler } from './useToolScheduler.js';
-import type {
-  Config,
-  EditorType,
-  AnyToolInvocation,
-} from '@google/gemini-cli-core';
-import {
-  ApprovalMode,
-  AuthType,
-  GeminiEventType as ServerGeminiEventType,
-  ToolErrorType,
-  ToolConfirmationOutcome,
-  tokenLimit,
-  debugLogger,
-  coreEvents,
-  CoreEvent,
-  MCPDiscoveryState,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { AnyToolInvocation } from '../../../../core/src/tools/tools.js';
+import type { EditorType } from '../../../../core/src/utils/editor.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
+import { tokenLimit } from '../../../../core/src/core/tokenLimits.js';
+import { GeminiEventType as ServerGeminiEventType } from '../../../../core/src/core/turn.js';
+import { ApprovalMode } from '../../../../core/src/index.js';
+import { MCPDiscoveryState } from '../../../../core/src/tools/mcp-client.js';
+import { ToolErrorType } from '../../../../core/src/tools/tool-error.js';
+import { ToolConfirmationOutcome } from '../../../../core/src/tools/tools.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { coreEvents, CoreEvent } from '../../../../core/src/utils/events.js';
 import type { Part, PartListUnion } from '@google/genai';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 import type { SlashCommandProcessorResult } from '../types.js';

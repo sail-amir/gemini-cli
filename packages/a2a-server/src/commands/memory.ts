@@ -4,12 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  addMemory,
-  listMemoryFiles,
-  refreshMemory,
-  showMemory,
-} from '@google/gemini-cli-core';
+import { addMemory, listMemoryFiles, showMemory } from '../../../core/src/commands/memory.js';
 import type {
   Command,
   CommandContext,

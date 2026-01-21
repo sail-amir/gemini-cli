@@ -11,33 +11,19 @@ import { mcpCommand } from '../commands/mcp.js';
 import { extensionsCommand } from '../commands/extensions.js';
 import { skillsCommand } from '../commands/skills.js';
 import { hooksCommand } from '../commands/hooks.js';
-import {
-  Config,
-  setGeminiMdFilename as setServerGeminiMdFilename,
-  getCurrentGeminiMdFilename,
-  ApprovalMode,
-  DEFAULT_GEMINI_MODEL_AUTO,
-  DEFAULT_GEMINI_EMBEDDING_MODEL,
-  DEFAULT_FILE_FILTERING_OPTIONS,
-  DEFAULT_MEMORY_FILE_FILTERING_OPTIONS,
-  FileDiscoveryService,
-  WRITE_FILE_TOOL_NAME,
-  SHELL_TOOL_NAMES,
-  SHELL_TOOL_NAME,
-  resolveTelemetrySettings,
-  FatalConfigError,
-  getPty,
-  EDIT_TOOL_NAME,
-  debugLogger,
-  loadServerHierarchicalMemory,
-  WEB_FETCH_TOOL_NAME,
-  getVersion,
-  PREVIEW_GEMINI_MODEL_AUTO,
-  type HookDefinition,
-  type HookEventName,
-  type OutputFormat,
-  GEMINI_MODEL_ALIAS_AUTO,
-} from '@google/gemini-cli-core';
+import { Config, DEFAULT_FILE_FILTERING_OPTIONS, DEFAULT_MEMORY_FILE_FILTERING_OPTIONS } from '../../../core/src/config/config.js';
+import { DEFAULT_GEMINI_MODEL_AUTO, DEFAULT_GEMINI_EMBEDDING_MODEL, PREVIEW_GEMINI_MODEL_AUTO, GEMINI_MODEL_ALIAS_AUTO } from '../../../core/src/config/models.js';
+import type { HookDefinition, HookEventName } from '../../../core/src/hooks/types.js';
+import { ApprovalMode } from '../../../core/src/index.js';
+import type { OutputFormat } from '../../../core/src/output/types.js';
+import { FileDiscoveryService } from '../../../core/src/services/fileDiscoveryService.js';
+import { resolveTelemetrySettings } from '../../../core/src/telemetry/index.js';
+import { setGeminiMdFilename as setServerGeminiMdFilename, getCurrentGeminiMdFilename } from '../../../core/src/tools/memoryTool.js';
+import { WRITE_FILE_TOOL_NAME, SHELL_TOOL_NAME, EDIT_TOOL_NAME, WEB_FETCH_TOOL_NAME } from '../../../core/src/tools/tool-names.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { FatalConfigError } from '../../../core/src/utils/errors.js';
+import { getPty } from '../../../core/src/utils/getPty.js';
+import { SHELL_TOOL_NAMES } from '../../../core/src/utils/shell-utils.js';
 import {
   type Settings,
   type MergedSettings,
@@ -53,7 +39,7 @@ import { RESUME_LATEST } from '../utils/sessionUtils.js';
 import { isWorkspaceTrusted } from './trustedFolders.js';
 import { createPolicyEngineConfig } from './policy.js';
 import { ExtensionManager } from './extension-manager.js';
-import type { ExtensionEvents } from '@google/gemini-cli-core/src/utils/extensionLoader.js';
+import type { ExtensionEvents } from '../../../core/src/utils/extensionLoader.js';
 import { requestConsentNonInteractive } from './extensions/consent.js';
 import { promptForSetting } from './extensions/extensionSettings.js';
 import type { EventEmitter } from 'node:stream';

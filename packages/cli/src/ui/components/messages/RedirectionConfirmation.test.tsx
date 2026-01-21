@@ -6,11 +6,8 @@
 
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { ToolConfirmationMessage } from './ToolConfirmationMessage.js';
-import type {
-  ToolCallConfirmationDetails,
-  Config,
-} from '@google/gemini-cli-core';
-import { initializeShellParsers } from '@google/gemini-cli-core';
+import type { Config } from '../../../../../core/src/config/config.js';
+import type { ToolCallConfirmationDetails } from '../../../../../core/src/tools/tools.js';
 import { renderWithProviders } from '../../../test-utils/render.js';
 
 describe('ToolConfirmationMessage Redirection', () => {

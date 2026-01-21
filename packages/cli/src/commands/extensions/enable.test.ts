@@ -22,7 +22,7 @@ import {
   SettingScope,
   type LoadedSettings,
 } from '../../config/settings.js';
-import { FatalConfigError } from '@google/gemini-cli-core';
+import { FatalConfigError } from '../../../../core/src/utils/errors.js';
 
 // Mock dependencies
 const emitConsoleLog = vi.hoisted(() => vi.fn());

@@ -7,11 +7,9 @@
 import type { SlashCommand, CommandContext } from './types.js';
 import { CommandKind } from './types.js';
 import { MessageType, type HistoryItemHooksList } from '../types.js';
-import type {
-  HookRegistryEntry,
-  MessageActionReturn,
-} from '@google/gemini-cli-core';
-import { getErrorMessage } from '@google/gemini-cli-core';
+import type { MessageActionReturn } from '../../../../core/src/commands/types.js';
+import type { HookRegistryEntry } from '../../../../core/src/hooks/hookRegistry.js';
+import { getErrorMessage } from '../../../../core/src/utils/errors.js';
 import { SettingScope } from '../../config/settings.js';
 
 /**

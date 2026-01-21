@@ -4,20 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  AuthType,
-  type Config,
-  type FallbackModelHandler,
-  type FallbackIntent,
-  type ValidationHandler,
-  type ValidationIntent,
-  TerminalQuotaError,
-  ModelNotFoundError,
-  type UserTierId,
-  PREVIEW_GEMINI_MODEL,
-  DEFAULT_GEMINI_MODEL,
-  VALID_GEMINI_MODELS,
-} from '@google/gemini-cli-core';
+import type { UserTierId } from '../../../../core/src/code_assist/types.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import { PREVIEW_GEMINI_MODEL, DEFAULT_GEMINI_MODEL, VALID_GEMINI_MODELS } from '../../../../core/src/config/models.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
+import type { FallbackModelHandler, FallbackIntent, ValidationHandler, ValidationIntent } from '../../../../core/src/fallback/types.js';
+import { TerminalQuotaError } from '../../../../core/src/utils/googleQuotaErrors.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { type UseHistoryManagerReturn } from './useHistoryManager.js';
 import { MessageType } from '../types.js';

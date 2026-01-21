@@ -7,7 +7,7 @@
 import { render } from '../../test-utils/render.js';
 import { ShellInputPrompt } from './ShellInputPrompt.js';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { ShellExecutionService } from '@google/gemini-cli-core';
+import { ShellExecutionService } from '../../../../core/src/services/shellExecutionService.js';
 
 // Mock useKeypress
 const mockUseKeypress = vi.fn();

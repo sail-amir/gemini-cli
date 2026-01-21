@@ -14,12 +14,9 @@ import {
   useEffect,
 } from 'react';
 
-import type {
-  SessionMetrics,
-  ModelMetrics,
-  ToolCallStats,
-} from '@google/gemini-cli-core';
-import { uiTelemetryService, sessionId } from '@google/gemini-cli-core';
+import type { SessionMetrics, ModelMetrics, ToolCallStats } from '../../../../core/src/telemetry/uiTelemetry.js';
+import { sessionId } from '../../../../core/src/index.js';
+import { uiTelemetryService } from '../../../../core/src/telemetry/uiTelemetry.js';
 
 export enum ToolCallDecision {
   ACCEPT = 'accept',

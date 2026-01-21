@@ -11,12 +11,8 @@ import {
   useSyncExternalStore,
   useRef,
 } from 'react';
-import {
-  IdeClient,
-  IDEConnectionStatus,
-  ideContextStore,
-  type IDEConnectionState,
-} from '@google/gemini-cli-core';
+import { IdeClient, IDEConnectionStatus, type IDEConnectionState } from '../../../../core/src/ide/ide-client.js';
+import { ideContextStore } from '../../../../core/src/ide/ideContext.js';
 import { useSettings } from '../contexts/SettingsContext.js';
 import { isWorkspaceTrusted } from '../../config/trustedFolders.js';
 

@@ -4,16 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  IdeClient,
-  IdeConnectionEvent,
-  IdeConnectionType,
-  logIdeConnection,
-  type Config,
-  StartSessionEvent,
-  logCliConfiguration,
-  startupProfiler,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { IdeClient } from '../../../core/src/ide/ide-client.js';
+import { StartSessionEvent, logCliConfiguration, startupProfiler } from '../../../core/src/telemetry/index.js';
+import { logIdeConnection } from '../../../core/src/telemetry/loggers.js';
+import { IdeConnectionEvent, IdeConnectionType } from '../../../core/src/telemetry/types.js';
 import { type LoadedSettings } from '../config/settings.js';
 import { performInitialAuth } from './auth.js';
 import { validateTheme } from './theme.js';

@@ -11,15 +11,10 @@ import pathMod from 'node:path';
 import * as path from 'node:path';
 import { useState, useCallback, useEffect, useMemo, useReducer } from 'react';
 import { LRUCache } from 'mnemonist';
-import {
-  coreEvents,
-  CoreEvent,
-  debugLogger,
-  unescapePath,
-  type EditorType,
-  getEditorCommand,
-  isGuiEditor,
-} from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../../core/src/utils/debugLogger.js';
+import { getEditorCommand, isGuiEditor, type EditorType } from '../../../../../core/src/utils/editor.js';
+import { coreEvents, CoreEvent } from '../../../../../core/src/utils/events.js';
+import { unescapePath } from '../../../../../core/src/utils/paths.js';
 import {
   toCodePoints,
   cpLen,

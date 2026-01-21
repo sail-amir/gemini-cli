@@ -5,7 +5,7 @@
  */
 
 import React, { useContext } from 'react';
-import { type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
 
 export const ConfigContext = React.createContext<Config | undefined>(undefined);
 

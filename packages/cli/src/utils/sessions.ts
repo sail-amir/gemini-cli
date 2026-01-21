@@ -4,13 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  ChatRecordingService,
-  generateSummary,
-  writeToStderr,
-  writeToStdout,
-  type Config,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { ChatRecordingService } from '../../../core/src/services/chatRecordingService.js';
+import { writeToStderr, writeToStdout } from '../../../core/src/utils/stdio.js';
 import {
   formatRelativeTime,
   SessionSelector,

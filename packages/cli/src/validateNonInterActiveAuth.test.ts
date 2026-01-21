@@ -14,15 +14,12 @@ import {
   type MockInstance,
 } from 'vitest';
 import { validateNonInteractiveAuth } from './validateNonInterActiveAuth.js';
-import {
-  AuthType,
-  OutputFormat,
-  makeFakeConfig,
-  debugLogger,
-  ExitCodes,
-  coreEvents,
-} from '@google/gemini-cli-core';
-import type { Config } from '@google/gemini-cli-core';
+import { AuthType } from '../../core/src/core/contentGenerator.js';
+import { OutputFormat } from '../../core/src/output/types.js';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import { coreEvents } from '../../core/src/utils/events.js';
+import { ExitCodes } from '../../core/src/utils/exitCodes.js';
+import type { Config } from '../../core/src/config/config.js';
 import * as auth from './config/auth.js';
 import { type LoadedSettings } from './config/settings.js';
 

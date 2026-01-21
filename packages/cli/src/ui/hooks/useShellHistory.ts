@@ -7,7 +7,9 @@
 import { useState, useEffect, useCallback } from 'react';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import { debugLogger, isNodeError, Storage } from '@google/gemini-cli-core';
+import { Storage } from '../../../../core/src/index.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { isNodeError } from '../../../../core/src/utils/errors.js';
 
 const MAX_HISTORY_LENGTH = 100;
 

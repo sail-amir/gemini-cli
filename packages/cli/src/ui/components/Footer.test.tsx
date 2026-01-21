@@ -10,7 +10,8 @@ import {
   createMockSettings,
 } from '../../test-utils/render.js';
 import { Footer } from './Footer.js';
-import { tildeifyPath, ToolCallDecision } from '@google/gemini-cli-core';
+import { ToolCallDecision } from '../../../../core/src/telemetry/index.js';
+import { tildeifyPath } from '../../../../core/src/utils/paths.js';
 import type { SessionStatsState } from '../contexts/SessionContext.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

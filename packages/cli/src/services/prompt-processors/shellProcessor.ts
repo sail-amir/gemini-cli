@@ -4,13 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  escapeShellArg,
-  getShellConfiguration,
-  ShellExecutionService,
-  flatMapTextParts,
-  PolicyDecision,
-} from '@google/gemini-cli-core';
+import { PolicyDecision } from '../../../../core/src/index.js';
+import { ShellExecutionService } from '../../../../core/src/services/shellExecutionService.js';
+import { escapeShellArg, getShellConfiguration } from '../../../../core/src/utils/shell-utils.js';
 
 import type { CommandContext } from '../../ui/commands/types.js';
 import type { IPromptProcessor, PromptPipelineContent } from './types.js';

@@ -17,15 +17,8 @@ import {
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import {
-  type GeminiCLIExtension,
-  ExtensionUninstallEvent,
-  ExtensionDisableEvent,
-  ExtensionEnableEvent,
-  KeychainTokenStorage,
-  loadAgentsFromDirectory,
-  loadSkillsFromDir,
-} from '@google/gemini-cli-core';
+import type { GeminiCLIExtension } from '../../../core/src/config/config.js';
+import { ExtensionUninstallEvent, ExtensionDisableEvent, ExtensionEnableEvent } from '../../../core/src/telemetry/types.js';
 import {
   loadSettings,
   createTestMergedSettings,

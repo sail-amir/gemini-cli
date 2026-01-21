@@ -14,11 +14,9 @@ import { ExtensionStorage } from './storage.js';
 
 vi.mock('./storage.js');
 
-import {
-  coreEvents,
-  GEMINI_DIR,
-  type GeminiCLIExtension,
-} from '@google/gemini-cli-core';
+import type { GeminiCLIExtension } from '../../../../core/src/config/config.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
+import { GEMINI_DIR } from '../../../../core/src/utils/paths.js';
 
 vi.mock('node:os', () => ({
   homedir: vi.fn().mockReturnValue('/virtual-home'),

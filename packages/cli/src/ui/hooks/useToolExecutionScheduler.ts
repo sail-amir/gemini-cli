@@ -4,19 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  type Config,
-  type MessageBus,
-  type ToolCallRequestInfo,
-  type ToolCall,
-  type CompletedToolCall,
-  type ToolConfirmationPayload,
-  MessageBusType,
-  ToolConfirmationOutcome,
-  Scheduler,
-  type EditorType,
-  type ToolCallsUpdateMessage,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { MessageBus } from '../../../../core/src/confirmation-bus/message-bus.js';
+import { MessageBusType, type ToolCallsUpdateMessage } from '../../../../core/src/confirmation-bus/types.js';
+import { Scheduler } from '../../../../core/src/scheduler/scheduler.js';
+import type { ToolCallRequestInfo, ToolCall, CompletedToolCall } from '../../../../core/src/scheduler/types.js';
+import { ToolConfirmationOutcome, type ToolConfirmationPayload } from '../../../../core/src/tools/tools.js';
+import type { EditorType } from '../../../../core/src/utils/editor.js';
 import { useCallback, useState, useMemo, useEffect, useRef } from 'react';
 
 // Re-exporting types compatible with legacy hook expectations

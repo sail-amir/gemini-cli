@@ -7,8 +7,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { act } from 'react';
 import { render } from '../../test-utils/render.js';
-import type { Config, CodeAssistServer } from '@google/gemini-cli-core';
-import { UserTierId, getCodeAssistServer } from '@google/gemini-cli-core';
+import type { CodeAssistServer } from '../../../../core/src/code_assist/server.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import { getCodeAssistServer } from '../../../../core/src/code_assist/codeAssist.js';
+import { UserTierId } from '../../../../core/src/code_assist/types.js';
 import { usePrivacySettings } from './usePrivacySettings.js';
 import { waitFor } from '../../test-utils/async.js';
 

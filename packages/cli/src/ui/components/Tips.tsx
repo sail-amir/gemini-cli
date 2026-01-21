@@ -7,7 +7,7 @@
 import type React from 'react';
 import { Box, Text } from 'ink';
 import { theme } from '../semantic-colors.js';
-import { type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
 
 interface TipsProps {
   config: Config;

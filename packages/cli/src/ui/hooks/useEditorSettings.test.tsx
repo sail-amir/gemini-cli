@@ -22,11 +22,7 @@ import type {
 } from '../../config/settings.js';
 import { SettingScope } from '../../config/settings.js';
 import { MessageType } from '../types.js';
-import {
-  type EditorType,
-  checkHasEditorType,
-  allowEditorTypeInSandbox,
-} from '@google/gemini-cli-core';
+import { checkHasEditorType, allowEditorTypeInSandbox, type EditorType } from '../../../../core/src/utils/editor.js';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 
 import { SettingPaths } from '../../config/settingPaths.js';

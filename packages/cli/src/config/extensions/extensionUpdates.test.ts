@@ -11,13 +11,9 @@ import * as fs from 'node:fs';
 import { getMissingSettings } from './extensionSettings.js';
 import type { ExtensionConfig } from '../extension.js';
 import { ExtensionStorage } from './storage.js';
-import {
-  KeychainTokenStorage,
-  debugLogger,
-  type ExtensionInstallMetadata,
-  type GeminiCLIExtension,
-  coreEvents,
-} from '@google/gemini-cli-core';
+import type { ExtensionInstallMetadata, GeminiCLIExtension } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 import { EXTENSION_SETTINGS_FILENAME } from './variables.js';
 import { ExtensionManager } from '../extension-manager.js';
 import { createTestMergedSettings } from '../settings.js';

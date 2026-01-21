@@ -12,29 +12,15 @@ import { renderHook } from '../../test-utils/render.js';
 import { useReactToolScheduler } from './useReactToolScheduler.js';
 import { mapToDisplay } from './toolMapping.js';
 import type { PartUnion, FunctionResponse } from '@google/genai';
-import type {
-  Config,
-  ToolCallRequestInfo,
-  ToolRegistry,
-  ToolResult,
-  ToolCallConfirmationDetails,
-  ToolCallResponseInfo,
-  ToolCall, // Import from core
-  Status as ToolCallStatusType,
-  AnyDeclarativeTool,
-  AnyToolInvocation,
-} from '@google/gemini-cli-core';
-import {
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES,
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD,
-  ToolConfirmationOutcome,
-  ApprovalMode,
-  HookSystem,
-  PREVIEW_GEMINI_MODEL,
-  PolicyDecision,
-} from '@google/gemini-cli-core';
-import { MockTool } from '@google/gemini-cli-core/src/test-utils/mock-tool.js';
-import { createMockMessageBus } from '@google/gemini-cli-core/src/test-utils/mock-message-bus.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ToolCallRequestInfo, ToolCallResponseInfo, ToolCall } from '../../../../core/src/scheduler/types.js';
+import type { ToolRegistry } from '../../../../core/src/tools/tool-registry.js';
+import type { ToolResult, ToolCallConfirmationDetails, AnyDeclarativeTool, AnyToolInvocation } from '../../../../core/src/tools/tools.js';
+import { DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES, DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD } from '../../../../core/src/config/config.js';
+import { PREVIEW_GEMINI_MODEL } from '../../../../core/src/config/models.js';
+import { HookSystem } from '../../../../core/src/hooks/index.js';
+import { ApprovalMode, PolicyDecision } from '../../../../core/src/index.js';
+import { ToolConfirmationOutcome } from '../../../../core/src/tools/tools.js';
 import { ToolCallStatus } from '../types.js';
 
 // Mocks

@@ -14,25 +14,16 @@ import {
 import { type PartListUnion } from '@google/genai';
 import process from 'node:process';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
-import type {
-  Config,
-  ExtensionsStartingEvent,
-  ExtensionsStoppingEvent,
-  ToolCallConfirmationDetails,
-} from '@google/gemini-cli-core';
-import {
-  GitService,
-  Logger,
-  logSlashCommand,
-  makeSlashCommandEvent,
-  SlashCommandStatus,
-  ToolConfirmationOutcome,
-  Storage,
-  IdeClient,
-  addMCPStatusChangeListener,
-  removeMCPStatusChangeListener,
-  MCPDiscoveryState,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ToolCallConfirmationDetails } from '../../../../core/src/tools/tools.js';
+import type { ExtensionsStartingEvent, ExtensionsStoppingEvent } from '../../../../core/src/utils/extensionLoader.js';
+import { Logger } from '../../../../core/src/core/logger.js';
+import { IdeClient } from '../../../../core/src/ide/ide-client.js';
+import { Storage } from '../../../../core/src/index.js';
+import { GitService } from '../../../../core/src/services/gitService.js';
+import { logSlashCommand, makeSlashCommandEvent, SlashCommandStatus } from '../../../../core/src/telemetry/index.js';
+import { addMCPStatusChangeListener, removeMCPStatusChangeListener, MCPDiscoveryState } from '../../../../core/src/tools/mcp-client.js';
+import { ToolConfirmationOutcome } from '../../../../core/src/tools/tools.js';
 import { useSessionStats } from '../contexts/SessionContext.js';
 import type {
   Message,

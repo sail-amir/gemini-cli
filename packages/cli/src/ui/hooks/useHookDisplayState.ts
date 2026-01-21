@@ -5,12 +5,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import {
-  coreEvents,
-  CoreEvent,
-  type HookStartPayload,
-  type HookEndPayload,
-} from '@google/gemini-cli-core';
+import { coreEvents, CoreEvent, type HookStartPayload, type HookEndPayload } from '../../../../core/src/utils/events.js';
 import { type ActiveHook } from '../types.js';
 import { WARNING_PROMPT_DURATION_MS } from '../constants.js';
 

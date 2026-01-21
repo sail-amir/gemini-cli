@@ -6,19 +6,15 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { handleAtCommand } from './atCommandProcessor.js';
-import type {
-  Config,
-  AgentDefinition,
-  MessageBus,
-} from '@google/gemini-cli-core';
-import {
-  FileDiscoveryService,
-  GlobTool,
-  ReadManyFilesTool,
-  StandardFileSystemService,
-  ToolRegistry,
-  COMMON_IGNORE_PATTERNS,
-} from '@google/gemini-cli-core';
+import type { AgentDefinition } from '../../../../core/src/agents/types.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { MessageBus } from '../../../../core/src/confirmation-bus/message-bus.js';
+import { FileDiscoveryService } from '../../../../core/src/services/fileDiscoveryService.js';
+import { StandardFileSystemService } from '../../../../core/src/services/fileSystemService.js';
+import { GlobTool } from '../../../../core/src/tools/glob.js';
+import { ReadManyFilesTool } from '../../../../core/src/tools/read-many-files.js';
+import { ToolRegistry } from '../../../../core/src/tools/tool-registry.js';
+import { COMMON_IGNORE_PATTERNS } from '../../../../core/src/utils/ignorePatterns.js';
 import * as os from 'node:os';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 import * as fsPromises from 'node:fs/promises';

@@ -47,12 +47,10 @@ function createMockSettings(
     merged,
   } as unknown as LoadedSettings;
 }
-import {
-  type Config,
-  type ResumedSessionData,
-  debugLogger,
-  coreEvents,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../core/src/config/config.js';
+import type { ResumedSessionData } from '../../core/src/services/chatRecordingService.js';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import { coreEvents } from '../../core/src/utils/events.js';
 import { act } from 'react';
 import { type InitializationResult } from './core/initializer.js';
 

@@ -7,7 +7,7 @@
 import { render } from '../../../test-utils/render.js';
 import { describe, it, expect } from 'vitest';
 import { SkillsList } from './SkillsList.js';
-import { type SkillDefinition } from '@google/gemini-cli-core';
+import type { SkillDefinition } from '../../../../../core/src/skills/skillLoader.js';
 
 describe('SkillsList Component', () => {
   const mockSkills: SkillDefinition[] = [

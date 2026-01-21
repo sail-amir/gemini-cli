@@ -9,19 +9,11 @@
 // to regenerate the settings reference in `docs/get-started/configuration.md`.
 // --------------------------------------------------------------------------
 
-import type {
-  MCPServerConfig,
-  BugCommandSettings,
-  TelemetrySettings,
-  AuthType,
-  AgentOverride,
-} from '@google/gemini-cli-core';
-import {
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES,
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD,
-  DEFAULT_MODEL_CONFIGS,
-  GEMINI_MODEL_ALIAS_AUTO,
-} from '@google/gemini-cli-core';
+import type { MCPServerConfig, BugCommandSettings, TelemetrySettings, AgentOverride } from '../../../core/src/config/config.js';
+import type { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES, DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD } from '../../../core/src/config/config.js';
+import { DEFAULT_MODEL_CONFIGS } from '../../../core/src/config/defaultModelConfigs.js';
+import { GEMINI_MODEL_ALIAS_AUTO } from '../../../core/src/config/models.js';
 import type { CustomTheme } from '../ui/themes/theme.js';
 import type { SessionRetentionSettings } from './settings.js';
 import { DEFAULT_MIN_RETENTION } from '../utils/sessionCleanup.js';

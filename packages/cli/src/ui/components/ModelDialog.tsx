@@ -7,18 +7,10 @@
 import type React from 'react';
 import { useCallback, useContext, useMemo, useState } from 'react';
 import { Box, Text } from 'ink';
-import {
-  PREVIEW_GEMINI_MODEL,
-  PREVIEW_GEMINI_FLASH_MODEL,
-  PREVIEW_GEMINI_MODEL_AUTO,
-  DEFAULT_GEMINI_MODEL,
-  DEFAULT_GEMINI_FLASH_MODEL,
-  DEFAULT_GEMINI_FLASH_LITE_MODEL,
-  DEFAULT_GEMINI_MODEL_AUTO,
-  ModelSlashCommandEvent,
-  logModelSlashCommand,
-  getDisplayString,
-} from '@google/gemini-cli-core';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../../../../core/src/config/config.js';
+import { PREVIEW_GEMINI_MODEL, PREVIEW_GEMINI_FLASH_MODEL, PREVIEW_GEMINI_MODEL_AUTO, DEFAULT_GEMINI_MODEL, DEFAULT_GEMINI_FLASH_LITE_MODEL, DEFAULT_GEMINI_MODEL_AUTO, getDisplayString } from '../../../../core/src/config/models.js';
+import { logModelSlashCommand } from '../../../../core/src/telemetry/loggers.js';
+import { ModelSlashCommandEvent } from '../../../../core/src/telemetry/types.js';
 import { useKeypress } from '../hooks/useKeypress.js';
 import { theme } from '../semantic-colors.js';
 import { DescriptiveRadioButtonSelect } from './shared/DescriptiveRadioButtonSelect.js';

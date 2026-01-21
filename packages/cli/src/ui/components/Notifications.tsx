@@ -12,12 +12,9 @@ import { theme } from '../semantic-colors.js';
 import { StreamingState } from '../types.js';
 import { UpdateNotification } from './UpdateNotification.js';
 
-import {
-  GEMINI_DIR,
-  Storage,
-  debugLogger,
-  homedir,
-} from '@google/gemini-cli-core';
+import { Storage, homedir } from '../../../../core/src/index.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { GEMINI_DIR } from '../../../../core/src/utils/paths.js';
 
 import * as fs from 'node:fs/promises';
 import path from 'node:path';

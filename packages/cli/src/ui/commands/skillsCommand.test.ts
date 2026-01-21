@@ -9,7 +9,8 @@ import { skillsCommand } from './skillsCommand.js';
 import { MessageType, type HistoryItemSkillsList } from '../types.js';
 import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
 import type { CommandContext } from './types.js';
-import type { Config, SkillDefinition } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { SkillDefinition } from '../../../../core/src/skills/skillLoader.js';
 import {
   SettingScope,
   type LoadedSettings,

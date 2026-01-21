@@ -5,11 +5,7 @@
  */
 
 import * as vscode from 'vscode';
-import {
-  CloseDiffRequestSchema,
-  IdeContextNotificationSchema,
-  OpenDiffRequestSchema,
-} from '@google/gemini-cli-core/src/ide/types.js';
+import { CloseDiffRequestSchema, IdeContextNotificationSchema, OpenDiffRequestSchema } from '../../core/src/ide/types.js';
 import { isInitializeRequest } from '@modelcontextprotocol/sdk/types.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -23,7 +19,7 @@ import { randomUUID } from 'node:crypto';
 import { type Server as HTTPServer } from 'node:http';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
-import { tmpdir } from '@google/gemini-cli-core';
+import { tmpdir } from '../../core/src/index.js';
 import type { z } from 'zod';
 import type { DiffManager } from './diff-manager.js';
 import { OpenFilesManager } from './open-files-manager.js';

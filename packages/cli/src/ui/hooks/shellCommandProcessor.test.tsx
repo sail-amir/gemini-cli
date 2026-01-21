@@ -49,12 +49,9 @@ import {
   useShellCommandProcessor,
   OUTPUT_UPDATE_INTERVAL_MS,
 } from './shellCommandProcessor.js';
-import {
-  type Config,
-  type GeminiClient,
-  type ShellExecutionResult,
-  type ShellOutputEvent,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { GeminiClient } from '../../../../core/src/core/client.js';
+import type { ShellExecutionResult, ShellOutputEvent } from '../../../../core/src/services/shellExecutionService.js';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';

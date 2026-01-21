@@ -5,15 +5,8 @@
  */
 
 import * as fs from 'node:fs';
-import {
-  debugLogger,
-  enableKittyKeyboardProtocol,
-  disableKittyKeyboardProtocol,
-  enableModifyOtherKeys,
-  disableModifyOtherKeys,
-  enableBracketedPasteMode,
-  disableBracketedPasteMode,
-} from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { enableKittyKeyboardProtocol, disableKittyKeyboardProtocol, enableModifyOtherKeys, disableModifyOtherKeys, enableBracketedPasteMode, disableBracketedPasteMode } from '../../../../core/src/utils/terminal.js';
 
 export type TerminalBackgroundColor = string | undefined;
 

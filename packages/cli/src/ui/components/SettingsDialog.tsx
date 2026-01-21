@@ -47,9 +47,10 @@ import {
   type SettingsValue,
   TOGGLE_TYPES,
 } from '../../config/settingsSchema.js';
-import { coreEvents, debugLogger } from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 import { keyMatchers, Command } from '../keyMatchers.js';
-import type { Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
 import { useUIState } from '../contexts/UIStateContext.js';
 import { useTextBuffer } from './shared/text-buffer.js';
 import { TextInput } from './shared/TextInput.js';

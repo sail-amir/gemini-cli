@@ -13,13 +13,11 @@ import {
   beforeEach,
   afterEach,
 } from 'vitest';
-import type { Config } from '@google/gemini-cli-core';
-import {
-  OutputFormat,
-  FatalInputError,
-  debugLogger,
-  coreEvents,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { OutputFormat } from '../../../core/src/output/types.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { FatalInputError } from '../../../core/src/utils/errors.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
 import {
   getErrorMessage,
   handleError,

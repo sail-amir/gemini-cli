@@ -18,7 +18,8 @@ import {
 } from './consent.js';
 import type { ConfirmationRequest } from '../../ui/types.js';
 import type { ExtensionConfig } from '../extension.js';
-import { debugLogger, type SkillDefinition } from '@google/gemini-cli-core';
+import type { SkillDefinition } from '../../../../core/src/skills/skillLoader.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 
 const mockReadline = vi.hoisted(() => ({
   createInterface: vi.fn().mockReturnValue({

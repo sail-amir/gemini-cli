@@ -10,17 +10,11 @@ import type {
   CommandContext,
 } from './types.js';
 import { CommandKind } from './types.js';
-import type { MessageActionReturn } from '@google/gemini-cli-core';
-import {
-  DiscoveredMCPTool,
-  getMCPDiscoveryState,
-  getMCPServerStatus,
-  MCPDiscoveryState,
-  MCPServerStatus,
-  getErrorMessage,
-  MCPOAuthTokenStorage,
-  mcpServerRequiresOAuth,
-} from '@google/gemini-cli-core';
+import type { MessageActionReturn } from '../../../../core/src/commands/types.js';
+import { MCPOAuthTokenStorage } from '../../../../core/src/index.js';
+import { getMCPDiscoveryState, getMCPServerStatus, MCPDiscoveryState, MCPServerStatus, mcpServerRequiresOAuth } from '../../../../core/src/tools/mcp-client.js';
+import { DiscoveredMCPTool } from '../../../../core/src/tools/mcp-tool.js';
+import { getErrorMessage } from '../../../../core/src/utils/errors.js';
 import { appEvents, AppEvent } from '../../utils/events.js';
 import { MessageType, type HistoryItemMcpStatus } from '../types.js';
 

@@ -20,7 +20,7 @@ import { checkForExtensionUpdate } from './github.js';
 import { loadInstallMetadata } from '../extension.js';
 import * as fs from 'node:fs';
 import type { ExtensionManager } from '../extension-manager.js';
-import type { GeminiCLIExtension } from '@google/gemini-cli-core';
+import type { GeminiCLIExtension } from '../../../../core/src/config/config.js';
 
 // Mock dependencies
 vi.mock('./storage.js', () => ({

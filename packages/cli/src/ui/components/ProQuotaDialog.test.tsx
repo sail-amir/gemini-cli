@@ -10,10 +10,8 @@ import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
 import { ProQuotaDialog } from './ProQuotaDialog.js';
 import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
 
-import {
-  PREVIEW_GEMINI_MODEL,
-  DEFAULT_GEMINI_FLASH_MODEL,
-} from '@google/gemini-cli-core';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../../../../core/src/config/config.js';
+import { PREVIEW_GEMINI_MODEL } from '../../../../core/src/config/models.js';
 
 // Mock the child component to make it easier to test the parent
 vi.mock('./shared/RadioButtonSelect.js', () => ({

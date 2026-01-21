@@ -4,12 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  EditorType,
-  CompletedToolCall,
-  ToolCallRequestInfo,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { CompletedToolCall, ToolCallRequestInfo } from '../../../../core/src/scheduler/types.js';
+import type { EditorType } from '../../../../core/src/utils/editor.js';
 import {
   useReactToolScheduler,
   type TrackedToolCall as LegacyTrackedToolCall,

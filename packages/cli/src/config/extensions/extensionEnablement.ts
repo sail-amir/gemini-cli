@@ -6,7 +6,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { coreEvents, type GeminiCLIExtension } from '@google/gemini-cli-core';
+import type { GeminiCLIExtension } from '../../../../core/src/config/config.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 import { ExtensionStorage } from './storage.js';
 
 export interface ExtensionEnablementConfig {

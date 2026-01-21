@@ -10,11 +10,8 @@ import { Box, Text } from 'ink';
 import { RadioButtonSelect } from './shared/RadioButtonSelect.js';
 import { theme } from '../semantic-colors.js';
 import { CliSpinner } from './CliSpinner.js';
-import {
-  openBrowserSecurely,
-  shouldLaunchBrowser,
-  type ValidationIntent,
-} from '@google/gemini-cli-core';
+import type { ValidationIntent } from '../../../../core/src/fallback/types.js';
+import { shouldLaunchBrowser } from '../../../../core/src/utils/secure-browser-launcher.js';
 import { useKeypress } from '../hooks/useKeypress.js';
 import { keyMatchers, Command } from '../keyMatchers.js';
 

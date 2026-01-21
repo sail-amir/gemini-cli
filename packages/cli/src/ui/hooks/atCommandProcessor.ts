@@ -7,18 +7,13 @@
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import type { PartListUnion, PartUnion } from '@google/genai';
-import type {
-  AnyToolInvocation,
-  Config,
-  DiscoveredMCPResource,
-} from '@google/gemini-cli-core';
-import {
-  debugLogger,
-  getErrorMessage,
-  isNodeError,
-  unescapePath,
-  ReadManyFilesTool,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { DiscoveredMCPResource } from '../../../../core/src/resources/resource-registry.js';
+import type { AnyToolInvocation } from '../../../../core/src/tools/tools.js';
+import { ReadManyFilesTool } from '../../../../core/src/tools/read-many-files.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { getErrorMessage, isNodeError } from '../../../../core/src/utils/errors.js';
+import { unescapePath } from '../../../../core/src/utils/paths.js';
 import { Buffer } from 'node:buffer';
 import type { HistoryItem, IndividualToolCallDisplay } from '../types.js';
 import { ToolCallStatus } from '../types.js';

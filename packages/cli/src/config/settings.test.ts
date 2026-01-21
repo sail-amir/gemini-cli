@@ -74,7 +74,8 @@ import {
   SettingScope,
   LoadedSettings,
 } from './settings.js';
-import { FatalConfigError, GEMINI_DIR } from '@google/gemini-cli-core';
+import { FatalConfigError } from '../../../core/src/utils/errors.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import { updateSettingsFilePreservingFormat } from '../utils/commentJson.js';
 import {
   getSettingsSchema,

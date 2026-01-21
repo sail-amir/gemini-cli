@@ -4,12 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  allowEditorTypeInSandbox,
-  checkHasEditorType,
-  type EditorType,
-  EDITOR_DISPLAY_NAMES,
-} from '@google/gemini-cli-core';
+import { allowEditorTypeInSandbox, checkHasEditorType, EDITOR_DISPLAY_NAMES, type EditorType } from '../../../../core/src/utils/editor.js';
 
 export interface EditorDisplay {
   name: string;

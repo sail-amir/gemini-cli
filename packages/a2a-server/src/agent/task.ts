@@ -4,32 +4,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  CoreToolScheduler,
-  type GeminiClient,
-  GeminiEventType,
-  ToolConfirmationOutcome,
-  ApprovalMode,
-  getAllMCPServerStatuses,
-  MCPServerStatus,
-  isNodeError,
-  parseAndFormatApiError,
-  safeLiteralReplace,
-  DEFAULT_GUI_EDITOR,
-  type AnyDeclarativeTool,
-  type ToolCall,
-  type ToolConfirmationPayload,
-  type CompletedToolCall,
-  type ToolCallRequestInfo,
-  type ServerGeminiErrorEvent,
-  type ServerGeminiStreamEvent,
-  type ToolCallConfirmationDetails,
-  type Config,
-  type UserTierId,
-  type AnsiOutput,
-  EDIT_TOOL_NAMES,
-  processRestorableToolCalls,
-} from '@google/gemini-cli-core';
+import type { UserTierId } from '../../../core/src/code_assist/types.js';
+import type { Config } from '../../../core/src/config/config.js';
+import type { GeminiClient } from '../../../core/src/core/client.js';
+import { CoreToolScheduler } from '../../../core/src/core/coreToolScheduler.js';
+import { GeminiEventType, type ServerGeminiErrorEvent, type ServerGeminiStreamEvent } from '../../../core/src/core/turn.js';
+import { ApprovalMode } from '../../../core/src/index.js';
+import type { ToolCall, CompletedToolCall, ToolCallRequestInfo } from '../../../core/src/scheduler/types.js';
+import { getAllMCPServerStatuses, MCPServerStatus } from '../../../core/src/tools/mcp-client.js';
+import { EDIT_TOOL_NAMES } from '../../../core/src/tools/tool-names.js';
+import { ToolConfirmationOutcome, type AnyDeclarativeTool, type ToolConfirmationPayload, type ToolCallConfirmationDetails } from '../../../core/src/tools/tools.js';
+import { DEFAULT_GUI_EDITOR } from '../../../core/src/utils/editor.js';
+import { parseAndFormatApiError } from '../../../core/src/utils/errorParsing.js';
+import { isNodeError } from '../../../core/src/utils/errors.js';
+import type { AnsiOutput } from '../../../core/src/utils/terminalSerializer.js';
+import { safeLiteralReplace } from '../../../core/src/utils/textUtils.js';
 import type { RequestContext } from '@a2a-js/sdk/server';
 import { type ExecutionEventBus } from '@a2a-js/sdk/server';
 import type {

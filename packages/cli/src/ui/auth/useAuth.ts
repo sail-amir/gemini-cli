@@ -6,13 +6,10 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import type { LoadedSettings } from '../../config/settings.js';
-import {
-  AuthType,
-  type Config,
-  loadApiKey,
-  debugLogger,
-} from '@google/gemini-cli-core';
-import { getErrorMessage } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { getErrorMessage } from '../../../../core/src/utils/errors.js';
 import { AuthState } from '../types.js';
 import { validateAuthMethod } from '../../config/auth.js';
 

@@ -6,7 +6,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { performInitialAuth } from './auth.js';
-import { type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
 
 vi.mock('@google/gemini-cli-core', () => ({
   AuthType: {

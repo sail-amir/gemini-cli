@@ -18,13 +18,9 @@ import type {
   LoadedSettings,
 } from '../../config/settings.js';
 import { SettingScope } from '../../config/settings.js';
-import {
-  type EditorType,
-  isEditorAvailable,
-  EDITOR_DISPLAY_NAMES,
-} from '@google/gemini-cli-core';
+import { isEditorAvailable, EDITOR_DISPLAY_NAMES, type EditorType } from '../../../../core/src/utils/editor.js';
 import { useKeypress } from '../hooks/useKeypress.js';
-import { coreEvents } from '@google/gemini-cli-core';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 
 interface EditorDialogProps {
   onSelect: (

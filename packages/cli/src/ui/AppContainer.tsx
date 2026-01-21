@@ -28,39 +28,24 @@ import {
   AuthState,
 } from './types.js';
 import { MessageType, StreamingState } from './types.js';
-import {
-  type EditorType,
-  type Config,
-  type IdeInfo,
-  type IdeContext,
-  type UserTierId,
-  type UserFeedbackPayload,
-  IdeClient,
-  ideContextStore,
-  getErrorMessage,
-  getAllGeminiMdFilenames,
-  AuthType,
-  clearCachedCredentialFile,
-  type ResumedSessionData,
-  recordExitFail,
-  ShellExecutionService,
-  saveApiKey,
-  debugLogger,
-  coreEvents,
-  CoreEvent,
-  refreshServerHierarchicalMemory,
-  type MemoryChangedPayload,
-  writeToStdout,
-  disableMouseEvents,
-  enterAlternateScreen,
-  enableMouseEvents,
-  disableLineWrapping,
-  shouldEnterAlternateScreen,
-  startupProfiler,
-  SessionStartSource,
-  SessionEndReason,
-  generateSummary,
-} from '@google/gemini-cli-core';
+import type { UserTierId } from '../../../core/src/code_assist/types.js';
+import type { Config } from '../../../core/src/config/config.js';
+import { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { SessionStartSource, SessionEndReason } from '../../../core/src/hooks/types.js';
+import type { IdeInfo } from '../../../core/src/ide/detect-ide.js';
+import { IdeClient } from '../../../core/src/ide/ide-client.js';
+import { ideContextStore } from '../../../core/src/ide/ideContext.js';
+import type { IdeContext } from '../../../core/src/ide/types.js';
+import type { ResumedSessionData } from '../../../core/src/services/chatRecordingService.js';
+import { ShellExecutionService } from '../../../core/src/services/shellExecutionService.js';
+import { recordExitFail, startupProfiler } from '../../../core/src/telemetry/index.js';
+import { getAllGeminiMdFilenames } from '../../../core/src/tools/memoryTool.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import type { EditorType } from '../../../core/src/utils/editor.js';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
+import { coreEvents, CoreEvent, type UserFeedbackPayload, type MemoryChangedPayload } from '../../../core/src/utils/events.js';
+import { writeToStdout } from '../../../core/src/utils/stdio.js';
+import { disableMouseEvents, enterAlternateScreen, enableMouseEvents, disableLineWrapping, shouldEnterAlternateScreen } from '../../../core/src/utils/terminal.js';
 import { validateAuthMethod } from '../config/auth.js';
 import process from 'node:process';
 import { useHistory } from './hooks/useHistoryManager.js';

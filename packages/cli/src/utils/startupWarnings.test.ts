@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getStartupWarnings } from './startupWarnings.js';
 import * as fs from 'node:fs/promises';
-import { getErrorMessage } from '@google/gemini-cli-core';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
 
 vi.mock('node:fs/promises', { spy: true });
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

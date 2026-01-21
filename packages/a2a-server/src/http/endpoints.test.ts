@@ -16,7 +16,8 @@ import type { AddressInfo } from 'node:net';
 import { createApp, updateCoderAgentCardUrl } from './app.js';
 import type { TaskMetadata } from '../types.js';
 import { createMockConfig } from '../utils/testing_utils.js';
-import { debugLogger, type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
 
 // Mock the logger to avoid polluting test output
 // Comment out to help debug

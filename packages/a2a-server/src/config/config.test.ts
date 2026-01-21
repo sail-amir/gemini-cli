@@ -6,7 +6,6 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { loadConfig } from './config.js';
-import type { ExtensionLoader } from '@google/gemini-cli-core';
 import type { Settings } from './settings.js';
 
 const {

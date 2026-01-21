@@ -5,48 +5,31 @@
  */
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import {
-  GeminiEventType as ServerGeminiEventType,
-  getErrorMessage,
-  isNodeError,
-  MessageSenderType,
-  logUserPrompt,
-  GitService,
-  UnauthorizedError,
-  UserPromptEvent,
-  DEFAULT_GEMINI_FLASH_MODEL,
-  logConversationFinishedEvent,
-  ConversationFinishedEvent,
-  ApprovalMode,
-  parseAndFormatApiError,
-  ToolConfirmationOutcome,
-  promptIdContext,
-  tokenLimit,
-  debugLogger,
-  runInDevTraceSpan,
-  EDIT_TOOL_NAMES,
-  processRestorableToolCalls,
-  recordToolCallInteractions,
-  ToolErrorType,
-  ValidationRequiredError,
-  coreEvents,
-  CoreEvent,
-  MCPDiscoveryState,
-} from '@google/gemini-cli-core';
-import type {
-  Config,
-  EditorType,
-  GeminiClient,
-  ServerGeminiChatCompressedEvent,
-  ServerGeminiContentEvent as ContentEvent,
-  ServerGeminiFinishedEvent,
-  ServerGeminiStreamEvent as GeminiEvent,
-  ThoughtSummary,
-  ToolCallRequestInfo,
-  GeminiErrorEventValue,
-  RetryAttemptPayload,
-  ToolCallConfirmationDetails,
-} from '@google/gemini-cli-core';
+import { DEFAULT_GEMINI_FLASH_MODEL } from '../../../../core/src/config/config.js';
+import { MessageSenderType } from '../../../../core/src/core/logger.js';
+import { tokenLimit } from '../../../../core/src/core/tokenLimits.js';
+import { GeminiEventType as ServerGeminiEventType } from '../../../../core/src/core/turn.js';
+import { ApprovalMode } from '../../../../core/src/index.js';
+import { GitService } from '../../../../core/src/services/gitService.js';
+import { logUserPrompt, UserPromptEvent, logConversationFinishedEvent, ConversationFinishedEvent, runInDevTraceSpan } from '../../../../core/src/telemetry/index.js';
+import { MCPDiscoveryState } from '../../../../core/src/tools/mcp-client.js';
+import { ToolErrorType } from '../../../../core/src/tools/tool-error.js';
+import { EDIT_TOOL_NAMES } from '../../../../core/src/tools/tool-names.js';
+import { ToolConfirmationOutcome } from '../../../../core/src/tools/tools.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { parseAndFormatApiError } from '../../../../core/src/utils/errorParsing.js';
+import { getErrorMessage, isNodeError, UnauthorizedError } from '../../../../core/src/utils/errors.js';
+import { coreEvents, CoreEvent } from '../../../../core/src/utils/events.js';
+import { ValidationRequiredError } from '../../../../core/src/utils/googleQuotaErrors.js';
+import { promptIdContext } from '../../../../core/src/utils/promptIdContext.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { GeminiClient } from '../../../../core/src/core/client.js';
+import type { ServerGeminiChatCompressedEvent, ServerGeminiContentEvent as ContentEvent, ServerGeminiFinishedEvent, ServerGeminiStreamEvent as GeminiEvent, GeminiErrorEventValue } from '../../../../core/src/core/turn.js';
+import type { ToolCallRequestInfo } from '../../../../core/src/scheduler/types.js';
+import type { ToolCallConfirmationDetails } from '../../../../core/src/tools/tools.js';
+import type { EditorType } from '../../../../core/src/utils/editor.js';
+import type { RetryAttemptPayload } from '../../../../core/src/utils/events.js';
+import type { ThoughtSummary } from '../../../../core/src/utils/thoughtUtils.js';
 import { type Part, type PartListUnion, FinishReason } from '@google/genai';
 import type {
   HistoryItem,

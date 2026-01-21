@@ -7,10 +7,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as vscode from 'vscode';
 import { activate } from './extension.js';
-import {
-  IDE_DEFINITIONS,
-  detectIdeFromEnv,
-} from '@google/gemini-cli-core/src/ide/detect-ide.js';
+import { detectIdeFromEnv } from '../../core/src/ide/detect-ide.js';
+import { IDE_DEFINITIONS } from '../../core/src/index.js';
 
 vi.mock('@google/gemini-cli-core/src/ide/detect-ide.js', async () => {
   const actual = await vi.importActual(

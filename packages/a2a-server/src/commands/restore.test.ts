@@ -7,7 +7,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { RestoreCommand, ListCheckpointsCommand } from './restore.js';
 import type { CommandContext } from './types.js';
-import type { Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
 import { createMockConfig } from '../utils/testing_utils.js';
 
 beforeEach(() => {

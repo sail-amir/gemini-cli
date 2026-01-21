@@ -9,15 +9,11 @@ import * as path from 'node:path';
 import { platform } from 'node:os';
 import * as dotenv from 'dotenv';
 import process from 'node:process';
-import {
-  FatalConfigError,
-  GEMINI_DIR,
-  getErrorMessage,
-  Storage,
-  coreEvents,
-  homedir,
-  type FetchAdminControlsResponse,
-} from '@google/gemini-cli-core';
+import type { FetchAdminControlsResponse } from '../../../core/src/code_assist/types.js';
+import { Storage, homedir } from '../../../core/src/index.js';
+import { FatalConfigError, getErrorMessage } from '../../../core/src/utils/errors.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import stripJsonComments from 'strip-json-comments';
 import { DefaultLight } from '../ui/themes/default-light.js';
 import { DefaultDark } from '../ui/themes/default.js';

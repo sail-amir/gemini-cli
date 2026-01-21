@@ -6,8 +6,10 @@
 
 import { useEffect, useReducer, useRef } from 'react';
 import { setTimeout as setTimeoutPromise } from 'node:timers/promises';
-import type { Config, FileSearch } from '@google/gemini-cli-core';
-import { FileSearchFactory, escapePath } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { FileSearch } from '../../../../core/src/utils/filesearch/fileSearch.js';
+import { FileSearchFactory } from '../../../../core/src/utils/filesearch/fileSearch.js';
+import { escapePath } from '../../../../core/src/utils/paths.js';
 import type { Suggestion } from '../components/SuggestionsDisplay.js';
 import { MAX_SUGGESTIONS_TO_SHOW } from '../components/SuggestionsDisplay.js';
 import { CommandKind } from '../commands/types.js';

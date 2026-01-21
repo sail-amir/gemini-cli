@@ -7,7 +7,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { Storage, debugLogger } from '@google/gemini-cli-core';
+import { Storage } from '../../../core/src/index.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
 import { PersistentState } from './persistentState.js';
 
 vi.mock('node:fs');

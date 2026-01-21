@@ -4,24 +4,18 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  ToolRegistry,
-  ServerGeminiStreamEvent,
-  SessionMetrics,
-  AnyDeclarativeTool,
-  AnyToolInvocation,
-  UserFeedbackPayload,
-} from '@google/gemini-cli-core';
-import {
-  executeToolCall,
-  ToolErrorType,
-  GeminiEventType,
-  OutputFormat,
-  uiTelemetryService,
-  FatalInputError,
-  CoreEvent,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../core/src/config/config.js';
+import type { ServerGeminiStreamEvent } from '../../core/src/core/turn.js';
+import type { SessionMetrics } from '../../core/src/telemetry/uiTelemetry.js';
+import type { ToolRegistry } from '../../core/src/tools/tool-registry.js';
+import type { AnyDeclarativeTool, AnyToolInvocation } from '../../core/src/tools/tools.js';
+import type { UserFeedbackPayload } from '../../core/src/utils/events.js';
+import { GeminiEventType } from '../../core/src/core/turn.js';
+import { OutputFormat } from '../../core/src/output/types.js';
+import { uiTelemetryService } from '../../core/src/telemetry/uiTelemetry.js';
+import { ToolErrorType } from '../../core/src/tools/tool-error.js';
+import { FatalInputError } from '../../core/src/utils/errors.js';
+import { CoreEvent } from '../../core/src/utils/events.js';
 import type { Part } from '@google/genai';
 import { runNonInteractive } from './nonInteractiveCli.js';
 import {

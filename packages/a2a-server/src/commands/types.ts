@@ -5,7 +5,8 @@
  */
 
 import type { ExecutionEventBus, AgentExecutor } from '@a2a-js/sdk/server';
-import type { Config, GitService } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { GitService } from '../../../core/src/services/gitService.js';
 
 export interface CommandContext {
   config: Config;

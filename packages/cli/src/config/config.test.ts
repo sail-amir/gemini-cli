@@ -7,17 +7,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import {
-  DEFAULT_FILE_FILTERING_OPTIONS,
-  OutputFormat,
-  SHELL_TOOL_NAME,
-  WRITE_FILE_TOOL_NAME,
-  EDIT_TOOL_NAME,
-  WEB_FETCH_TOOL_NAME,
-  type ExtensionLoader,
-  debugLogger,
-  ApprovalMode,
-} from '@google/gemini-cli-core';
+import { DEFAULT_FILE_FILTERING_OPTIONS } from '../../../core/src/config/config.js';
+import { ApprovalMode } from '../../../core/src/index.js';
+import { OutputFormat } from '../../../core/src/output/types.js';
+import { SHELL_TOOL_NAME, WRITE_FILE_TOOL_NAME, EDIT_TOOL_NAME, WEB_FETCH_TOOL_NAME } from '../../../core/src/tools/tool-names.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
 import { loadCliConfig, parseArguments, type CliArgs } from './config.js';
 import { type Settings, createTestMergedSettings } from './settings.js';
 import * as ServerConfig from '@google/gemini-cli-core';

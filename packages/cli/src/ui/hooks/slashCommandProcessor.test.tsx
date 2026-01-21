@@ -16,11 +16,8 @@ import { MessageType } from '../types.js';
 import { BuiltinCommandLoader } from '../../services/BuiltinCommandLoader.js';
 import { FileCommandLoader } from '../../services/FileCommandLoader.js';
 import { McpPromptLoader } from '../../services/McpPromptLoader.js';
-import {
-  type GeminiClient,
-  SlashCommandStatus,
-  makeFakeConfig,
-} from '@google/gemini-cli-core';
+import type { GeminiClient } from '../../../../core/src/core/client.js';
+import { SlashCommandStatus } from '../../../../core/src/telemetry/index.js';
 import { appEvents } from '../../utils/events.js';
 
 const {

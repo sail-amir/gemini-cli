@@ -6,14 +6,11 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import {
-  FatalConfigError,
-  getErrorMessage,
-  isWithinRoot,
-  ideContextStore,
-  GEMINI_DIR,
-  homedir,
-} from '@google/gemini-cli-core';
+import { ideContextStore } from '../../../core/src/ide/ideContext.js';
+import { homedir } from '../../../core/src/index.js';
+import { FatalConfigError, getErrorMessage } from '../../../core/src/utils/errors.js';
+import { isWithinRoot } from '../../../core/src/utils/fileUtils.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import type { Settings } from './settings.js';
 import stripJsonComments from 'strip-json-comments';
 

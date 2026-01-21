@@ -6,12 +6,9 @@
 
 import { promises as fs } from 'node:fs';
 import { join } from 'node:path';
-import {
-  Storage,
-  shutdownTelemetry,
-  isTelemetrySdkInitialized,
-} from '@google/gemini-cli-core';
-import type { Config } from '@google/gemini-cli-core';
+import { Storage } from '../../../core/src/index.js';
+import { shutdownTelemetry, isTelemetrySdkInitialized } from '../../../core/src/telemetry/index.js';
+import type { Config } from '../../../core/src/config/config.js';
 
 const cleanupFunctions: Array<(() => void) | (() => Promise<void>)> = [];
 const syncCleanupFunctions: Array<() => void> = [];

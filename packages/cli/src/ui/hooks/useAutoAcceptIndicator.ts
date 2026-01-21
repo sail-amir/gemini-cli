@@ -5,7 +5,8 @@
  */
 
 import { useState, useEffect } from 'react';
-import { ApprovalMode, type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { ApprovalMode } from '../../../../core/src/index.js';
 import { useKeypress } from './useKeypress.js';
 import { keyMatchers, Command } from '../keyMatchers.js';
 import type { HistoryItemWithoutId } from '../types.js';

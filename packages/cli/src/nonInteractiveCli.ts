@@ -4,32 +4,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  ToolCallRequestInfo,
-  ResumedSessionData,
-  CompletedToolCall,
-  UserFeedbackPayload,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../core/src/config/config.js';
+import type { ToolCallRequestInfo, CompletedToolCall } from '../../core/src/scheduler/types.js';
+import type { ResumedSessionData } from '../../core/src/services/chatRecordingService.js';
+import type { UserFeedbackPayload } from '../../core/src/utils/events.js';
 import { isSlashCommand } from './ui/utils/commandUtils.js';
 import type { LoadedSettings } from './config/settings.js';
-import {
-  executeToolCall,
-  GeminiEventType,
-  FatalInputError,
-  promptIdContext,
-  OutputFormat,
-  JsonFormatter,
-  StreamJsonFormatter,
-  JsonStreamEventType,
-  uiTelemetryService,
-  debugLogger,
-  coreEvents,
-  CoreEvent,
-  createWorkingStdio,
-  recordToolCallInteractions,
-  ToolErrorType,
-} from '@google/gemini-cli-core';
+import { GeminiEventType } from '../../core/src/core/turn.js';
+import { JsonFormatter } from '../../core/src/output/json-formatter.js';
+import { StreamJsonFormatter } from '../../core/src/output/stream-json-formatter.js';
+import { OutputFormat, JsonStreamEventType } from '../../core/src/output/types.js';
+import { uiTelemetryService } from '../../core/src/telemetry/uiTelemetry.js';
+import { ToolErrorType } from '../../core/src/tools/tool-error.js';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import { FatalInputError } from '../../core/src/utils/errors.js';
+import { coreEvents, CoreEvent } from '../../core/src/utils/events.js';
+import { promptIdContext } from '../../core/src/utils/promptIdContext.js';
+import { createWorkingStdio } from '../../core/src/utils/stdio.js';
 
 import type { Content, Part } from '@google/genai';
 import readline from 'node:readline';

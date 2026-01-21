@@ -25,10 +25,7 @@ import * as extract from 'extract-zip';
 import type { ExtensionManager } from '../extension-manager.js';
 import { fetchJson } from './github_fetch.js';
 import { EventEmitter } from 'node:events';
-import type {
-  GeminiCLIExtension,
-  ExtensionInstallMetadata,
-} from '@google/gemini-cli-core';
+import type { GeminiCLIExtension, ExtensionInstallMetadata } from '../../../../core/src/config/config.js';
 import type { ExtensionConfig } from '../extension.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

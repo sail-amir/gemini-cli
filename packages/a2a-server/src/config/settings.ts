@@ -7,14 +7,12 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-import type { MCPServerConfig } from '@google/gemini-cli-core';
-import {
-  debugLogger,
-  GEMINI_DIR,
-  getErrorMessage,
-  type TelemetrySettings,
-  homedir,
-} from '@google/gemini-cli-core';
+import type { MCPServerConfig } from '../../../core/src/config/config.js';
+import type { TelemetrySettings } from '../../../core/src/config/config.js';
+import { homedir } from '../../../core/src/index.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import stripJsonComments from 'strip-json-comments';
 
 export const USER_SETTINGS_DIR = path.join(homedir(), GEMINI_DIR);

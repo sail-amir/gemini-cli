@@ -6,12 +6,10 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { initializeApp } from './initializer.js';
-import {
-  IdeClient,
-  logIdeConnection,
-  logCliConfiguration,
-  type Config,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { IdeClient } from '../../../core/src/ide/ide-client.js';
+import { logCliConfiguration } from '../../../core/src/telemetry/index.js';
+import { logIdeConnection } from '../../../core/src/telemetry/loggers.js';
 import { performInitialAuth } from './auth.js';
 import { validateTheme } from './theme.js';
 import { type LoadedSettings } from '../config/settings.js';

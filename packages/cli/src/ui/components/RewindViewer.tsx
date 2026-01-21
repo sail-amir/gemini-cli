@@ -8,11 +8,8 @@ import type React from 'react';
 import { useMemo } from 'react';
 import { Box, Text } from 'ink';
 import { useUIState } from '../contexts/UIStateContext.js';
-import {
-  type ConversationRecord,
-  type MessageRecord,
-  partToString,
-} from '@google/gemini-cli-core';
+import type { ConversationRecord, MessageRecord } from '../../../../core/src/services/chatRecordingService.js';
+import { partToString } from '../../../../core/src/utils/partUtils.js';
 import { BaseSelectionList } from './shared/BaseSelectionList.js';
 import { theme } from '../semantic-colors.js';
 import { useKeypress } from '../hooks/useKeypress.js';

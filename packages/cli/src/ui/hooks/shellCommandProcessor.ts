@@ -10,13 +10,12 @@ import type {
 } from '../types.js';
 import { ToolCallStatus } from '../types.js';
 import { useCallback, useState } from 'react';
-import type {
-  AnsiOutput,
-  Config,
-  GeminiClient,
-  ShellExecutionResult,
-} from '@google/gemini-cli-core';
-import { isBinary, ShellExecutionService } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { GeminiClient } from '../../../../core/src/core/client.js';
+import type { ShellExecutionResult } from '../../../../core/src/services/shellExecutionService.js';
+import type { AnsiOutput } from '../../../../core/src/utils/terminalSerializer.js';
+import { ShellExecutionService } from '../../../../core/src/services/shellExecutionService.js';
+import { isBinary } from '../../../../core/src/utils/textUtils.js';
 import { type PartListUnion } from '@google/genai';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 import { SHELL_COMMAND_NAME } from '../constants.js';

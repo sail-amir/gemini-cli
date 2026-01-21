@@ -22,33 +22,15 @@ import {
   downloadFromGitHubRelease,
   tryParseGithubUrl,
 } from './extensions/github.js';
-import {
-  Config,
-  debugLogger,
-  ExtensionDisableEvent,
-  ExtensionEnableEvent,
-  ExtensionInstallEvent,
-  ExtensionLoader,
-  ExtensionUninstallEvent,
-  ExtensionUpdateEvent,
-  getErrorMessage,
-  logExtensionDisable,
-  logExtensionEnable,
-  logExtensionInstallEvent,
-  logExtensionUninstall,
-  logExtensionUpdateEvent,
-  loadSkillsFromDir,
-  loadAgentsFromDirectory,
-  homedir,
-  type ExtensionEvents,
-  type MCPServerConfig,
-  type ExtensionInstallMetadata,
-  type GeminiCLIExtension,
-  type HookDefinition,
-  type HookEventName,
-  type ResolvedExtensionSetting,
-  coreEvents,
-} from '@google/gemini-cli-core';
+import { Config, type MCPServerConfig, type ExtensionInstallMetadata, type GeminiCLIExtension, type ResolvedExtensionSetting } from '../../../core/src/config/config.js';
+import type { HookDefinition, HookEventName } from '../../../core/src/hooks/types.js';
+import { homedir } from '../../../core/src/index.js';
+import { logExtensionEnable, logExtensionInstallEvent, logExtensionUninstall, logExtensionUpdateEvent } from '../../../core/src/telemetry/index.js';
+import { ExtensionDisableEvent, ExtensionEnableEvent, ExtensionInstallEvent, ExtensionUninstallEvent, ExtensionUpdateEvent } from '../../../core/src/telemetry/types.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
+import type { ExtensionEvents } from '../../../core/src/utils/extensionLoader.js';
 import { maybeRequestConsentOrFail } from './extensions/consent.js';
 import { resolveEnvVarsInObject } from '../utils/envVarResolver.js';
 import { ExtensionStorage } from './extensions/storage.js';

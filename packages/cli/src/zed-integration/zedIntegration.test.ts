@@ -16,16 +16,13 @@ import {
 } from 'vitest';
 import { GeminiAgent, Session } from './zedIntegration.js';
 import * as acp from '@agentclientprotocol/sdk';
-import {
-  AuthType,
-  ToolConfirmationOutcome,
-  StreamEventType,
-  isWithinRoot,
-  ReadManyFilesTool,
-  type GeminiChat,
-  type Config,
-  type MessageBus,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { MessageBus } from '../../../core/src/confirmation-bus/message-bus.js';
+import { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { StreamEventType, type GeminiChat } from '../../../core/src/core/geminiChat.js';
+import { ReadManyFilesTool } from '../../../core/src/tools/read-many-files.js';
+import { ToolConfirmationOutcome } from '../../../core/src/tools/tools.js';
+import { isWithinRoot } from '../../../core/src/utils/fileUtils.js';
 import { SettingScope, type LoadedSettings } from '../config/settings.js';
 import { loadCliConfig, type CliArgs } from '../config/config.js';
 import * as fs from 'node:fs/promises';

@@ -7,11 +7,8 @@
 import type React from 'react';
 import { Box, Text } from 'ink';
 import { theme } from '../semantic-colors.js';
-import {
-  shortenPath,
-  tildeifyPath,
-  getDisplayString,
-} from '@google/gemini-cli-core';
+import { getDisplayString } from '../../../../core/src/config/models.js';
+import { shortenPath, tildeifyPath } from '../../../../core/src/utils/paths.js';
 import { ConsoleSummaryDisplay } from './ConsoleSummaryDisplay.js';
 import process from 'node:process';
 import { ThemedGradient } from './ThemedGradient.js';

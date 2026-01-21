@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Storage, debugLogger } from '@google/gemini-cli-core';
+import { Storage } from '../../../core/src/index.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 

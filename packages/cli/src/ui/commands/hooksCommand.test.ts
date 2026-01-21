@@ -8,8 +8,9 @@ import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { hooksCommand } from './hooksCommand.js';
 import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
 import { MessageType } from '../types.js';
-import type { HookRegistryEntry } from '@google/gemini-cli-core';
-import { HookType, HookEventName, ConfigSource } from '@google/gemini-cli-core';
+import type { HookRegistryEntry } from '../../../../core/src/hooks/hookRegistry.js';
+import { ConfigSource } from '../../../../core/src/hooks/index.js';
+import { HookType, HookEventName } from '../../../../core/src/hooks/types.js';
 import type { CommandContext } from './types.js';
 
 describe('hooksCommand', () => {

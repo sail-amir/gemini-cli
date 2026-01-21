@@ -10,7 +10,7 @@ import { ToolCallStatus } from '../types.js';
 import type { HistoryItem, HistoryItemWithoutId } from '../types.js';
 import { Text } from 'ink';
 import { renderWithProviders } from '../../test-utils/render.js';
-import type { Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
 
 vi.mock('../utils/terminalSetup.js', () => ({
   getTerminalProgram: () => null,

@@ -11,14 +11,12 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { quote, parse } from 'shell-quote';
 import { promisify } from 'node:util';
-import type { Config, SandboxConfig } from '@google/gemini-cli-core';
-import {
-  coreEvents,
-  debugLogger,
-  FatalSandboxError,
-  GEMINI_DIR,
-  homedir,
-} from '@google/gemini-cli-core';
+import type { Config, SandboxConfig } from '../../../core/src/config/config.js';
+import { homedir } from '../../../core/src/index.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { FatalSandboxError } from '../../../core/src/utils/errors.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import { ConsolePatcher } from '../ui/utils/ConsolePatcher.js';
 import { randomBytes } from 'node:crypto';
 import {

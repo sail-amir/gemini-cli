@@ -5,7 +5,8 @@
  */
 
 import { Box } from 'ink';
-import { type Config, AuthType } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
 import { GeminiPrivacyNotice } from './GeminiPrivacyNotice.js';
 import { CloudPaidPrivacyNotice } from './CloudPaidPrivacyNotice.js';
 import { CloudFreePrivacyNotice } from './CloudFreePrivacyNotice.js';

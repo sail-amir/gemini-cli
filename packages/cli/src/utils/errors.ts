@@ -4,21 +4,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Config } from '@google/gemini-cli-core';
-import {
-  OutputFormat,
-  JsonFormatter,
-  StreamJsonFormatter,
-  JsonStreamEventType,
-  uiTelemetryService,
-  parseAndFormatApiError,
-  FatalTurnLimitedError,
-  FatalCancellationError,
-  FatalToolExecutionError,
-  isFatalToolError,
-  debugLogger,
-  coreEvents,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { JsonFormatter } from '../../../core/src/output/json-formatter.js';
+import { StreamJsonFormatter } from '../../../core/src/output/stream-json-formatter.js';
+import { OutputFormat, JsonStreamEventType } from '../../../core/src/output/types.js';
+import { uiTelemetryService } from '../../../core/src/telemetry/uiTelemetry.js';
+import { isFatalToolError } from '../../../core/src/tools/tool-error.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { parseAndFormatApiError } from '../../../core/src/utils/errorParsing.js';
+import { FatalTurnLimitedError, FatalCancellationError, FatalToolExecutionError } from '../../../core/src/utils/errors.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
 import { runSyncCleanup } from './cleanup.js';
 
 export function getErrorMessage(error: unknown): string {

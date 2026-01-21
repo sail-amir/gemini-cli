@@ -8,23 +8,15 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as dotenv from 'dotenv';
 
-import type { TelemetryTarget } from '@google/gemini-cli-core';
-import {
-  AuthType,
-  Config,
-  type ConfigParameters,
-  FileDiscoveryService,
-  ApprovalMode,
-  loadServerHierarchicalMemory,
-  GEMINI_DIR,
-  DEFAULT_GEMINI_EMBEDDING_MODEL,
-  DEFAULT_GEMINI_MODEL,
-  type ExtensionLoader,
-  startupProfiler,
-  PREVIEW_GEMINI_MODEL,
-  homedir,
-  GitService,
-} from '@google/gemini-cli-core';
+import type { TelemetryTarget } from '../../../core/src/telemetry/index.js';
+import { Config, type ConfigParameters } from '../../../core/src/config/config.js';
+import { DEFAULT_GEMINI_EMBEDDING_MODEL, DEFAULT_GEMINI_MODEL, PREVIEW_GEMINI_MODEL } from '../../../core/src/config/models.js';
+import { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { ApprovalMode, homedir } from '../../../core/src/index.js';
+import { FileDiscoveryService } from '../../../core/src/services/fileDiscoveryService.js';
+import { GitService } from '../../../core/src/services/gitService.js';
+import { startupProfiler } from '../../../core/src/telemetry/index.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 
 import { logger } from '../utils/logger.js';
 import type { Settings } from './settings.js';

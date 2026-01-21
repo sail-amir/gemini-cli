@@ -4,11 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  type AuthType,
-  type Config,
-  getErrorMessage,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
 
 /**
  * Handles the initial authentication flow.

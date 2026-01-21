@@ -4,11 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  debugLogger,
-  listExtensions,
-  type ExtensionInstallMetadata,
-} from '@google/gemini-cli-core';
+import { listExtensions } from '../../../../core/src/commands/extensions.js';
+import type { ExtensionInstallMetadata } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import type { ExtensionUpdateInfo } from '../../config/extension.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import {

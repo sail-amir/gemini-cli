@@ -9,7 +9,7 @@ import { render } from '../test-utils/render.js';
 import { act } from 'react';
 import { IdeIntegrationNudge } from './IdeIntegrationNudge.js';
 import { KeypressProvider } from './contexts/KeypressContext.js';
-import { debugLogger } from '@google/gemini-cli-core';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

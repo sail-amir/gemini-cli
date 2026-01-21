@@ -21,10 +21,8 @@ import {
   CACHE_EFFICIENCY_MEDIUM,
 } from '../utils/displayUtils.js';
 import { computeSessionStats } from '../utils/computeStats.js';
-import {
-  type RetrieveUserQuotaResponse,
-  VALID_GEMINI_MODELS,
-} from '@google/gemini-cli-core';
+import type { RetrieveUserQuotaResponse } from '../../../../core/src/code_assist/types.js';
+import { VALID_GEMINI_MODELS } from '../../../../core/src/config/models.js';
 
 // A more flexible and powerful StatRow component
 interface StatRowProps {

@@ -6,11 +6,8 @@
 
 import { simpleGit } from 'simple-git';
 import { getErrorMessage } from '../../utils/errors.js';
-import {
-  debugLogger,
-  type ExtensionInstallMetadata,
-  type GeminiCLIExtension,
-} from '@google/gemini-cli-core';
+import type { ExtensionInstallMetadata, GeminiCLIExtension } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import { ExtensionUpdateState } from '../../ui/state/extensions.js';
 import * as os from 'node:os';
 import * as https from 'node:https';

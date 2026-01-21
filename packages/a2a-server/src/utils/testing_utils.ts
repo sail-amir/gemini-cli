@@ -9,17 +9,13 @@ import type {
   TaskStatusUpdateEvent,
   SendStreamingMessageSuccessResponse,
 } from '@a2a-js/sdk';
-import {
-  ApprovalMode,
-  DEFAULT_GEMINI_MODEL,
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES,
-  DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD,
-  GeminiClient,
-  HookSystem,
-  PolicyDecision,
-} from '@google/gemini-cli-core';
-import { createMockMessageBus } from '@google/gemini-cli-core/src/test-utils/mock-message-bus.js';
-import type { Config, Storage } from '@google/gemini-cli-core';
+import { DEFAULT_TRUNCATE_TOOL_OUTPUT_LINES, DEFAULT_TRUNCATE_TOOL_OUTPUT_THRESHOLD } from '../../../core/src/config/config.js';
+import { DEFAULT_GEMINI_MODEL } from '../../../core/src/config/models.js';
+import { GeminiClient } from '../../../core/src/core/client.js';
+import { HookSystem } from '../../../core/src/hooks/index.js';
+import { ApprovalMode, PolicyDecision } from '../../../core/src/index.js';
+import type { Config } from '../../../core/src/config/config.js';
+import type { Storage } from '../../../core/src/index.js';
 import { expect, vi } from 'vitest';
 
 export function createMockConfig(

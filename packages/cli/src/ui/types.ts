@@ -4,17 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  CompressionStatus,
-  GeminiCLIExtension,
-  MCPServerConfig,
-  ThoughtSummary,
-  ToolCallConfirmationDetails,
-  ToolResultDisplay,
-  RetrieveUserQuotaResponse,
-  SkillDefinition,
-  AgentDefinition,
-} from '@google/gemini-cli-core';
+import type { AgentDefinition } from '../../../core/src/agents/types.js';
+import type { RetrieveUserQuotaResponse } from '../../../core/src/code_assist/types.js';
+import type { GeminiCLIExtension, MCPServerConfig } from '../../../core/src/config/config.js';
+import type { CompressionStatus } from '../../../core/src/core/turn.js';
+import type { SkillDefinition } from '../../../core/src/skills/skillLoader.js';
+import type { ToolCallConfirmationDetails, ToolResultDisplay } from '../../../core/src/tools/tools.js';
+import type { ThoughtSummary } from '../../../core/src/utils/thoughtUtils.js';
 import type { PartListUnion } from '@google/genai';
 import { type ReactNode } from 'react';
 

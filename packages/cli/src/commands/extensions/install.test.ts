@@ -16,7 +16,8 @@ import {
 } from 'vitest';
 import { handleInstall, installCommand } from './install.js';
 import yargs from 'yargs';
-import { debugLogger, type GeminiCLIExtension } from '@google/gemini-cli-core';
+import type { GeminiCLIExtension } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import type {
   ExtensionManager,
   inferInstallMetadata,

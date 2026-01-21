@@ -5,10 +5,8 @@
  */
 
 import type { CommandModule } from 'yargs';
-import {
-  debugLogger,
-  type ExtensionInstallMetadata,
-} from '@google/gemini-cli-core';
+import type { ExtensionInstallMetadata } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 
 import { getErrorMessage } from '../../utils/errors.js';
 import {

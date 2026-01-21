@@ -10,12 +10,10 @@ import type {
   HistoryItem,
   ConfirmationRequest,
 } from '../types.js';
-import type {
-  Config,
-  GitService,
-  Logger,
-  CommandActionReturn,
-} from '@google/gemini-cli-core';
+import type { CommandActionReturn } from '../../../../core/src/commands/types.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { Logger } from '../../../../core/src/core/logger.js';
+import type { GitService } from '../../../../core/src/services/gitService.js';
 import type { LoadedSettings } from '../../config/settings.js';
 import type { UseHistoryManagerReturn } from '../hooks/useHistoryManager.js';
 import type { SessionStatsState } from '../contexts/SessionContext.js';

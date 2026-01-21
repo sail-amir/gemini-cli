@@ -6,10 +6,8 @@
 
 import { spawn } from 'node:child_process';
 import { RELAUNCH_EXIT_CODE } from './processUtils.js';
-import {
-  writeToStderr,
-  type FetchAdminControlsResponse,
-} from '@google/gemini-cli-core';
+import type { FetchAdminControlsResponse } from '../../../core/src/code_assist/types.js';
+import { writeToStderr } from '../../../core/src/utils/stdio.js';
 
 export async function relaunchOnExitCode(runner: () => Promise<number>) {
   while (true) {

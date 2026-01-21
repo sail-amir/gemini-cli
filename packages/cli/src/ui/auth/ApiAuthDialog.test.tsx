@@ -12,7 +12,6 @@ import {
   useTextBuffer,
   type TextBuffer,
 } from '../components/shared/text-buffer.js';
-import { clearApiKey } from '@google/gemini-cli-core';
 
 // Mocks
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

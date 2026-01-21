@@ -8,12 +8,8 @@ import { act } from 'react';
 import { renderHook } from '../../test-utils/render.js';
 import { waitFor } from '../../test-utils/async.js';
 import { useSessionResume } from './useSessionResume.js';
-import type {
-  Config,
-  ResumedSessionData,
-  ConversationRecord,
-  MessageRecord,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ResumedSessionData, ConversationRecord, MessageRecord } from '../../../../core/src/services/chatRecordingService.js';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 import type { HistoryItemWithoutId } from '../types.js';
 

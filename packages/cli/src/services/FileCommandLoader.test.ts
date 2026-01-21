@@ -6,8 +6,9 @@
 
 import * as glob from 'glob';
 import * as path from 'node:path';
-import type { Config } from '@google/gemini-cli-core';
-import { GEMINI_DIR, Storage } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { Storage } from '../../../core/src/index.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import mock from 'mock-fs';
 import { FileCommandLoader } from './FileCommandLoader.js';
 import { assert, vi } from 'vitest';

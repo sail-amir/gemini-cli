@@ -4,18 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  ConversationRecord,
-  MessageRecord,
-} from '@google/gemini-cli-core';
+import type { ConversationRecord, MessageRecord } from '../../../../core/src/services/chatRecordingService.js';
 import fs from 'node:fs/promises';
 import * as Diff from 'diff';
-import {
-  coreEvents,
-  debugLogger,
-  getFileDiffFromResultDisplay,
-  computeAddedAndRemovedLines,
-} from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
+import { getFileDiffFromResultDisplay, computeAddedAndRemovedLines } from '../../../../core/src/utils/fileDiffUtils.js';
 
 export interface FileChangeDetail {
   fileName: string;

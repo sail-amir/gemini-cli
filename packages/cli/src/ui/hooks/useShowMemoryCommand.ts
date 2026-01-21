@@ -6,7 +6,8 @@
 
 import type { Message } from '../types.js';
 import { MessageType } from '../types.js';
-import { debugLogger, type Config } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import type { LoadedSettings } from '../../config/settings.js';
 
 export function createShowMemoryAction(

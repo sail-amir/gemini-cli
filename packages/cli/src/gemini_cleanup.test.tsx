@@ -6,8 +6,8 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { main } from './gemini.js';
-import { debugLogger } from '@google/gemini-cli-core';
-import { type Config } from '@google/gemini-cli-core';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import type { Config } from '../../core/src/config/config.js';
 
 // Custom error to identify mock process.exit calls
 class MockProcessExitError extends Error {

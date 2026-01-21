@@ -4,20 +4,15 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  type Config,
-  IdeClient,
-  type File,
-  logIdeConnection,
-  IdeConnectionEvent,
-  IdeConnectionType,
-} from '@google/gemini-cli-core';
-import {
-  getIdeInstaller,
-  IDEConnectionStatus,
-  ideContextStore,
-  GEMINI_CLI_COMPANION_EXTENSION_NAME,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { IdeClient } from '../../../../core/src/ide/ide-client.js';
+import type { File } from '../../../../core/src/ide/types.js';
+import { logIdeConnection } from '../../../../core/src/telemetry/loggers.js';
+import { IdeConnectionEvent, IdeConnectionType } from '../../../../core/src/telemetry/types.js';
+import { GEMINI_CLI_COMPANION_EXTENSION_NAME } from '../../../../core/src/ide/constants.js';
+import { IDEConnectionStatus } from '../../../../core/src/ide/ide-client.js';
+import { getIdeInstaller } from '../../../../core/src/ide/ide-installer.js';
+import { ideContextStore } from '../../../../core/src/ide/ideContext.js';
 import path from 'node:path';
 import type {
   CommandContext,

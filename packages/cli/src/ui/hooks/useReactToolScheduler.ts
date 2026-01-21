@@ -4,22 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  ToolCallRequestInfo,
-  OutputUpdateHandler,
-  AllToolCallsCompleteHandler,
-  ToolCallsUpdateHandler,
-  ToolCall,
-  EditorType,
-  CompletedToolCall,
-  ExecutingToolCall,
-  ScheduledToolCall,
-  ValidatingToolCall,
-  WaitingToolCall,
-  CancelledToolCall,
-} from '@google/gemini-cli-core';
-import { CoreToolScheduler } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ToolCallRequestInfo, OutputUpdateHandler, AllToolCallsCompleteHandler, ToolCallsUpdateHandler, ToolCall, CompletedToolCall, ExecutingToolCall, ScheduledToolCall, ValidatingToolCall, WaitingToolCall, CancelledToolCall } from '../../../../core/src/scheduler/types.js';
+import type { EditorType } from '../../../../core/src/utils/editor.js';
+import { CoreToolScheduler } from '../../../../core/src/core/coreToolScheduler.js';
 import { useCallback, useState, useMemo, useEffect, useRef } from 'react';
 
 export type ScheduleFn = (

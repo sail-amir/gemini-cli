@@ -14,13 +14,10 @@ import {
 import { MessageType } from '../types.js';
 import { GIT_COMMIT_INFO } from '../../generated/git-commit.js';
 import { formatMemoryUsage } from '../utils/formatters.js';
-import {
-  IdeClient,
-  sessionId,
-  getVersion,
-  INITIAL_HISTORY_LENGTH,
-  debugLogger,
-} from '@google/gemini-cli-core';
+import { IdeClient } from '../../../../core/src/ide/ide-client.js';
+import { sessionId } from '../../../../core/src/index.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { INITIAL_HISTORY_LENGTH } from '../../../../core/src/utils/environmentContext.js';
 import { terminalCapabilityManager } from '../utils/terminalCapabilityManager.js';
 import { exportHistoryToFile } from '../utils/historyExportUtils.js';
 import path from 'node:path';

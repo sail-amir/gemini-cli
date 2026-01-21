@@ -11,12 +11,8 @@ import {
   calculateRewindImpact,
   revertFileChanges,
 } from './rewindFileOps.js';
-import {
-  coreEvents,
-  type ConversationRecord,
-  type MessageRecord,
-  type ToolCallRecord,
-} from '@google/gemini-cli-core';
+import type { ConversationRecord, MessageRecord, ToolCallRecord } from '../../../../core/src/services/chatRecordingService.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 
 // Mock fs/promises
 vi.mock('node:fs/promises', () => ({

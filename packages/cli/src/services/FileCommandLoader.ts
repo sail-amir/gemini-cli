@@ -9,8 +9,9 @@ import path from 'node:path';
 import toml from '@iarna/toml';
 import { glob } from 'glob';
 import { z } from 'zod';
-import type { Config } from '@google/gemini-cli-core';
-import { Storage, coreEvents } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { Storage } from '../../../core/src/index.js';
+import { coreEvents } from '../../../core/src/utils/events.js';
 import type { ICommandLoader } from './types.js';
 import type {
   CommandContext,

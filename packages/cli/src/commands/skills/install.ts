@@ -5,7 +5,8 @@
  */
 
 import type { CommandModule } from 'yargs';
-import { debugLogger, type SkillDefinition } from '@google/gemini-cli-core';
+import type { SkillDefinition } from '../../../../core/src/skills/skillLoader.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import { getErrorMessage } from '../../utils/errors.js';
 import { exitCli } from '../utils.js';
 import { installSkill } from '../../utils/skillUtils.js';

@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ExtensionEvents, McpClient } from '@google/gemini-cli-core';
+import type { McpClient } from '../../../core/src/tools/mcp-client.js';
+import type { ExtensionEvents } from '../../../core/src/utils/extensionLoader.js';
 import { EventEmitter } from 'node:events';
 
 export enum AppEvent {

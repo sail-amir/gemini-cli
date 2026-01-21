@@ -7,12 +7,8 @@
 import { render } from '../../test-utils/render.js';
 import { act } from 'react';
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-import {
-  IdeClient,
-  IDEConnectionStatus,
-  ideContextStore,
-  type IDEConnectionState,
-} from '@google/gemini-cli-core';
+import { IdeClient, IDEConnectionStatus, type IDEConnectionState } from '../../../../core/src/ide/ide-client.js';
+import { ideContextStore } from '../../../../core/src/ide/ideContext.js';
 import { useIdeTrustListener } from './useIdeTrustListener.js';
 import * as trustedFolders from '../../config/trustedFolders.js';
 import { useSettings } from '../contexts/SettingsContext.js';

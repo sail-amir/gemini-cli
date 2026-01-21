@@ -15,21 +15,12 @@ import {
 } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/render.js';
-import {
-  type Config,
-  type FallbackModelHandler,
-  type FallbackIntent,
-  UserTierId,
-  AuthType,
-  TerminalQuotaError,
-  makeFakeConfig,
-  type GoogleApiError,
-  RetryableQuotaError,
-  PREVIEW_GEMINI_MODEL,
-  ModelNotFoundError,
-  DEFAULT_GEMINI_MODEL,
-  DEFAULT_GEMINI_FLASH_MODEL,
-} from '@google/gemini-cli-core';
+import { UserTierId } from '../../../../core/src/code_assist/types.js';
+import { DEFAULT_GEMINI_FLASH_MODEL, type Config } from '../../../../core/src/config/config.js';
+import { PREVIEW_GEMINI_MODEL, DEFAULT_GEMINI_MODEL } from '../../../../core/src/config/models.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
+import type { FallbackModelHandler, FallbackIntent } from '../../../../core/src/fallback/types.js';
+import { TerminalQuotaError, RetryableQuotaError } from '../../../../core/src/utils/googleQuotaErrors.js';
 import { useQuotaAndFallback } from './useQuotaAndFallback.js';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';
 import { MessageType } from '../types.js';

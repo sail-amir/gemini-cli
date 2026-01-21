@@ -7,14 +7,9 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { mcpCommand } from './mcpCommand.js';
 import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import {
-  MCPServerStatus,
-  MCPDiscoveryState,
-  getMCPServerStatus,
-  getMCPDiscoveryState,
-  DiscoveredMCPTool,
-  type MessageBus,
-} from '@google/gemini-cli-core';
+import type { MessageBus } from '../../../../core/src/confirmation-bus/message-bus.js';
+import { MCPServerStatus, MCPDiscoveryState, getMCPServerStatus, getMCPDiscoveryState } from '../../../../core/src/tools/mcp-client.js';
+import { DiscoveredMCPTool } from '../../../../core/src/tools/mcp-tool.js';
 
 import type { CallableTool } from '@google/genai';
 import { MessageType } from '../types.js';

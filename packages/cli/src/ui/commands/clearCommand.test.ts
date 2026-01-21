@@ -21,8 +21,8 @@ vi.mock('@google/gemini-cli-core', async () => {
   };
 });
 
-import type { GeminiClient } from '@google/gemini-cli-core';
-import { uiTelemetryService } from '@google/gemini-cli-core';
+import type { GeminiClient } from '../../../../core/src/core/client.js';
+import { uiTelemetryService } from '../../../../core/src/telemetry/uiTelemetry.js';
 
 describe('clearCommand', () => {
   let mockContext: CommandContext;

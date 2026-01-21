@@ -4,33 +4,23 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type {
-  Config,
-  GeminiChat,
-  ToolResult,
-  ToolCallConfirmationDetails,
-  FilterFilesOptions,
-} from '@google/gemini-cli-core';
-import {
-  AuthType,
-  logToolCall,
-  convertToFunctionResponse,
-  ToolConfirmationOutcome,
-  clearCachedCredentialFile,
-  isNodeError,
-  getErrorMessage,
-  isWithinRoot,
-  getErrorStatus,
-  MCPServerConfig,
-  DiscoveredMCPTool,
-  StreamEventType,
-  ToolCallEvent,
-  debugLogger,
-  ReadManyFilesTool,
-  resolveModel,
-  createWorkingStdio,
-  startupProfiler,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { GeminiChat } from '../../../core/src/core/geminiChat.js';
+import type { FilterFilesOptions } from '../../../core/src/services/fileDiscoveryService.js';
+import type { ToolResult, ToolCallConfirmationDetails } from '../../../core/src/tools/tools.js';
+import { MCPServerConfig } from '../../../core/src/config/config.js';
+import { resolveModel } from '../../../core/src/config/models.js';
+import { AuthType } from '../../../core/src/core/contentGenerator.js';
+import { StreamEventType } from '../../../core/src/core/geminiChat.js';
+import { logToolCall, ToolCallEvent, startupProfiler } from '../../../core/src/telemetry/index.js';
+import { DiscoveredMCPTool } from '../../../core/src/tools/mcp-tool.js';
+import { ReadManyFilesTool } from '../../../core/src/tools/read-many-files.js';
+import { ToolConfirmationOutcome } from '../../../core/src/tools/tools.js';
+import { debugLogger } from '../../../core/src/utils/debugLogger.js';
+import { isNodeError, getErrorMessage } from '../../../core/src/utils/errors.js';
+import { isWithinRoot } from '../../../core/src/utils/fileUtils.js';
+import { convertToFunctionResponse } from '../../../core/src/utils/generateContentResponseUtilities.js';
+import { createWorkingStdio } from '../../../core/src/utils/stdio.js';
 import * as acp from '@agentclientprotocol/sdk';
 import { AcpFileSystemService } from './fileSystemService.js';
 import { Readable, Writable } from 'node:stream';

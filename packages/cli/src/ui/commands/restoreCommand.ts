@@ -7,14 +7,8 @@
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
-import {
-  type Config,
-  formatCheckpointDisplayList,
-  getToolCallDataSchema,
-  getTruncatedCheckpointNames,
-  performRestore,
-  type ToolCallData,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { formatCheckpointDisplayList, getToolCallDataSchema, getTruncatedCheckpointNames, type ToolCallData } from '../../../../core/src/utils/checkpointUtils.js';
 import {
   type CommandContext,
   type SlashCommand,

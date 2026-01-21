@@ -4,13 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  type ToolCall,
-  type Status as CoreStatus,
-  type ToolCallConfirmationDetails,
-  type ToolResultDisplay,
-  debugLogger,
-} from '@google/gemini-cli-core';
+import type { ToolCall, Status as CoreStatus } from '../../../../core/src/scheduler/types.js';
+import type { ToolCallConfirmationDetails, ToolResultDisplay } from '../../../../core/src/tools/tools.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import {
   ToolCallStatus,
   type HistoryItemToolGroup,

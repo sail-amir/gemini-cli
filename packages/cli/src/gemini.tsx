@@ -32,37 +32,18 @@ import {
   runExitCleanup,
   registerTelemetryConfig,
 } from './utils/cleanup.js';
-import {
-  type Config,
-  type ResumedSessionData,
-  type OutputPayload,
-  type ConsoleLogPayload,
-  type UserFeedbackPayload,
-  sessionId,
-  logUserPrompt,
-  AuthType,
-  getOauthClient,
-  UserPromptEvent,
-  debugLogger,
-  recordSlowRender,
-  coreEvents,
-  CoreEvent,
-  createWorkingStdio,
-  patchStdio,
-  writeToStdout,
-  writeToStderr,
-  disableMouseEvents,
-  enableMouseEvents,
-  enterAlternateScreen,
-  disableLineWrapping,
-  shouldEnterAlternateScreen,
-  startupProfiler,
-  ExitCodes,
-  SessionStartSource,
-  SessionEndReason,
-  getVersion,
-  type FetchAdminControlsResponse,
-} from '@google/gemini-cli-core';
+import type { FetchAdminControlsResponse } from '../../core/src/code_assist/types.js';
+import type { Config } from '../../core/src/config/config.js';
+import { AuthType } from '../../core/src/core/contentGenerator.js';
+import { SessionStartSource, SessionEndReason } from '../../core/src/hooks/types.js';
+import { sessionId } from '../../core/src/index.js';
+import type { ResumedSessionData } from '../../core/src/services/chatRecordingService.js';
+import { logUserPrompt, UserPromptEvent, recordSlowRender, startupProfiler } from '../../core/src/telemetry/index.js';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import { coreEvents, CoreEvent, type OutputPayload, type ConsoleLogPayload, type UserFeedbackPayload } from '../../core/src/utils/events.js';
+import { ExitCodes } from '../../core/src/utils/exitCodes.js';
+import { createWorkingStdio, patchStdio, writeToStdout, writeToStderr } from '../../core/src/utils/stdio.js';
+import { disableMouseEvents, enableMouseEvents, enterAlternateScreen, disableLineWrapping, shouldEnterAlternateScreen } from '../../core/src/utils/terminal.js';
 import {
   initializeApp,
   type InitializationResult,

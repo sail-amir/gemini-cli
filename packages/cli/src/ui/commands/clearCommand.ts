@@ -4,12 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  uiTelemetryService,
-  SessionEndReason,
-  SessionStartSource,
-  flushTelemetry,
-} from '@google/gemini-cli-core';
+import { SessionEndReason, SessionStartSource } from '../../../../core/src/hooks/types.js';
+import { flushTelemetry } from '../../../../core/src/telemetry/index.js';
+import { uiTelemetryService } from '../../../../core/src/telemetry/uiTelemetry.js';
 import type { SlashCommand } from './types.js';
 import { CommandKind } from './types.js';
 import { MessageType } from '../types.js';

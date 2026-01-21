@@ -4,15 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  type PolicyEngineConfig,
-  type ApprovalMode,
-  type PolicyEngine,
-  type MessageBus,
-  type PolicySettings,
-  createPolicyEngineConfig as createCorePolicyEngineConfig,
-  createPolicyUpdater as createCorePolicyUpdater,
-} from '@google/gemini-cli-core';
+import type { MessageBus } from '../../../core/src/confirmation-bus/message-bus.js';
+import type { ApprovalMode } from '../../../core/src/index.js';
+import { createPolicyUpdater as createCorePolicyUpdater } from '../../../core/src/policy/config.js';
+import type { PolicyEngine } from '../../../core/src/policy/policy-engine.js';
+import type { PolicyEngineConfig, PolicySettings } from '../../../core/src/policy/types.js';
 import { type Settings } from './settings.js';
 
 export async function createPolicyEngineConfig(

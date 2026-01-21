@@ -8,19 +8,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act } from 'react';
 import { renderHook } from '../../test-utils/render.js';
 import { useToolExecutionScheduler } from './useToolExecutionScheduler.js';
-import {
-  MessageBusType,
-  ToolConfirmationOutcome,
-  Scheduler,
-  type Config,
-  type MessageBus,
-  type CompletedToolCall,
-  type ToolCallConfirmationDetails,
-  type ToolCallsUpdateMessage,
-  type AnyDeclarativeTool,
-  type AnyToolInvocation,
-} from '@google/gemini-cli-core';
-import { createMockMessageBus } from '@google/gemini-cli-core/src/test-utils/mock-message-bus.js';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { MessageBus } from '../../../../core/src/confirmation-bus/message-bus.js';
+import { MessageBusType, type ToolCallsUpdateMessage } from '../../../../core/src/confirmation-bus/types.js';
+import { Scheduler } from '../../../../core/src/scheduler/scheduler.js';
+import type { CompletedToolCall } from '../../../../core/src/scheduler/types.js';
+import { ToolConfirmationOutcome, type ToolCallConfirmationDetails, type AnyDeclarativeTool, type AnyToolInvocation } from '../../../../core/src/tools/tools.js';
 
 // Mock Core Scheduler
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

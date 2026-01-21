@@ -6,12 +6,9 @@
 
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
-import {
-  debugLogger,
-  spawnAsync,
-  unescapePath,
-  escapePath,
-} from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { unescapePath, escapePath } from '../../../../core/src/utils/paths.js';
+import { spawnAsync } from '../../../../core/src/utils/shell-utils.js';
 
 /**
  * Supported image file extensions based on Gemini API.

@@ -4,11 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  getPackageJson,
-  type SandboxConfig,
-  FatalSandboxError,
-} from '@google/gemini-cli-core';
+import type { SandboxConfig } from '../../../core/src/config/config.js';
+import { FatalSandboxError } from '../../../core/src/utils/errors.js';
 import commandExists from 'command-exists';
 import * as os from 'node:os';
 import type { Settings } from './settings.js';

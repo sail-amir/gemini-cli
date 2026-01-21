@@ -5,10 +5,7 @@
  */
 
 import { useState, useCallback } from 'react';
-import type {
-  ConversationRecord,
-  MessageRecord,
-} from '@google/gemini-cli-core';
+import type { ConversationRecord, MessageRecord } from '../../../../core/src/services/chatRecordingService.js';
 import {
   calculateTurnStats,
   calculateRewindImpact,

@@ -5,7 +5,8 @@
  */
 
 import * as osActual from 'node:os';
-import { FatalConfigError, ideContextStore } from '@google/gemini-cli-core';
+import { ideContextStore } from '../../../core/src/ide/ideContext.js';
+import { FatalConfigError } from '../../../core/src/utils/errors.js';
 import {
   describe,
   it,

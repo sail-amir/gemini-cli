@@ -5,8 +5,9 @@
  */
 
 import { useState, useEffect } from 'react';
-import type { Storage } from '@google/gemini-cli-core';
-import { sessionId, Logger } from '@google/gemini-cli-core';
+import type { Storage } from '../../../../core/src/index.js';
+import { Logger } from '../../../../core/src/core/logger.js';
+import { sessionId } from '../../../../core/src/index.js';
 
 /**
  * Hook to manage the logger instance.

@@ -11,11 +11,9 @@ import * as path from 'node:path';
 import { restoreCommand } from './restoreCommand.js';
 import { type CommandContext } from './types.js';
 import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
-import {
-  GEMINI_DIR,
-  type Config,
-  type GitService,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { GitService } from '../../../../core/src/services/gitService.js';
+import { GEMINI_DIR } from '../../../../core/src/utils/paths.js';
 
 describe('restoreCommand', () => {
   let mockContext: CommandContext;

@@ -6,20 +6,9 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mapCoreStatusToDisplayStatus, mapToDisplay } from './toolMapping.js';
-import {
-  debugLogger,
-  type AnyDeclarativeTool,
-  type AnyToolInvocation,
-  type ToolCallRequestInfo,
-  type ToolCallResponseInfo,
-  type Status,
-  type ToolCall,
-  type ScheduledToolCall,
-  type SuccessfulToolCall,
-  type ExecutingToolCall,
-  type WaitingToolCall,
-  type CancelledToolCall,
-} from '@google/gemini-cli-core';
+import type { ToolCallRequestInfo, ToolCallResponseInfo, Status, ToolCall, ScheduledToolCall, SuccessfulToolCall, ExecutingToolCall, WaitingToolCall, CancelledToolCall } from '../../../../core/src/scheduler/types.js';
+import type { AnyDeclarativeTool, AnyToolInvocation } from '../../../../core/src/tools/tools.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import { ToolCallStatus } from '../types.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {

@@ -17,14 +17,11 @@ import type {
 } from '../types.js';
 import type { CommandContext, SlashCommand } from '../commands/types.js';
 import type { TextBuffer } from '../components/shared/text-buffer.js';
-import type {
-  IdeContext,
-  ApprovalMode,
-  UserTierId,
-  IdeInfo,
-  FallbackIntent,
-  ValidationIntent,
-} from '@google/gemini-cli-core';
+import type { UserTierId } from '../../../../core/src/code_assist/types.js';
+import type { FallbackIntent, ValidationIntent } from '../../../../core/src/fallback/types.js';
+import type { IdeInfo } from '../../../../core/src/ide/detect-ide.js';
+import type { IdeContext } from '../../../../core/src/ide/types.js';
+import type { ApprovalMode } from '../../../../core/src/index.js';
 import type { DOMElement } from 'ink';
 import type { SessionStatsState } from '../contexts/SessionContext.js';
 import type { ExtensionUpdateState } from '../state/extensions.js';

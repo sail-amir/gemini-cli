@@ -12,11 +12,10 @@ import type {
   RequestContext,
   ExecutionEventBus,
 } from '@a2a-js/sdk/server';
-import type { ToolCallRequestInfo, Config } from '@google/gemini-cli-core';
-import {
-  GeminiEventType,
-  SimpleExtensionLoader,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { ToolCallRequestInfo } from '../../../core/src/scheduler/types.js';
+import { GeminiEventType } from '../../../core/src/core/turn.js';
+import { SimpleExtensionLoader } from '../../../core/src/utils/extensionLoader.js';
 import { v4 as uuidv4 } from 'uuid';
 
 import { logger } from '../utils/logger.js';

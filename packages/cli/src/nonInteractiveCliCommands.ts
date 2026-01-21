@@ -6,12 +6,10 @@
 
 import type { PartListUnion } from '@google/genai';
 import { parseSlashCommand } from './utils/commands.js';
-import {
-  FatalInputError,
-  Logger,
-  uiTelemetryService,
-  type Config,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../core/src/config/config.js';
+import { Logger } from '../../core/src/core/logger.js';
+import { uiTelemetryService } from '../../core/src/telemetry/uiTelemetry.js';
+import { FatalInputError } from '../../core/src/utils/errors.js';
 import { CommandService } from './services/CommandService.js';
 import { FileCommandLoader } from './services/FileCommandLoader.js';
 import { McpPromptLoader } from './services/McpPromptLoader.js';

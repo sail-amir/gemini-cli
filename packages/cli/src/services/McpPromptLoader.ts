@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Config } from '@google/gemini-cli-core';
-import { getErrorMessage, getMCPServerPrompts } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import { getMCPServerPrompts } from '../../../core/src/prompts/mcp-prompts.js';
+import { getErrorMessage } from '../../../core/src/utils/errors.js';
 import type {
   CommandContext,
   SlashCommand,

@@ -8,13 +8,11 @@ import { useState, useCallback } from 'react';
 import type { HistoryItemWithoutId } from '../types.js';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
-import type {
-  Config,
-  ConversationRecord,
-  ResumedSessionData,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ConversationRecord, ResumedSessionData } from '../../../../core/src/services/chatRecordingService.js';
 import type { Part } from '@google/genai';
-import { partListUnionToString, coreEvents } from '@google/gemini-cli-core';
+import { partListUnionToString } from '../../../../core/src/core/geminiRequest.js';
+import { coreEvents } from '../../../../core/src/utils/events.js';
 import type { SessionInfo } from '../../utils/sessionUtils.js';
 import { MessageType, ToolCallStatus } from '../types.js';
 

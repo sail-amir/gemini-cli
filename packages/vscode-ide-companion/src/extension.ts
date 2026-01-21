@@ -9,11 +9,8 @@ import { IDEServer } from './ide-server.js';
 import semver from 'semver';
 import { DiffContentProvider, DiffManager } from './diff-manager.js';
 import { createLogger } from './utils/logger.js';
-import {
-  detectIdeFromEnv,
-  IDE_DEFINITIONS,
-  type IdeInfo,
-} from '@google/gemini-cli-core/src/ide/detect-ide.js';
+import { detectIdeFromEnv, type IdeInfo } from '../../core/src/ide/detect-ide.js';
+import { IDE_DEFINITIONS } from '../../core/src/index.js';
 
 const CLI_IDE_COMPANION_IDENTIFIER = 'Google.gemini-cli-vscode-ide-companion';
 const INFO_MESSAGE_SHOWN_KEY = 'geminiCliInfoMessageShown';

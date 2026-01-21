@@ -15,7 +15,9 @@ import {
   type Mock,
 } from 'vitest';
 import { AuthDialog } from './AuthDialog.js';
-import { AuthType, type Config, debugLogger } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import { AuthType } from '../../../../core/src/core/contentGenerator.js';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
 import type { LoadedSettings } from '../../config/settings.js';
 import { AuthState } from '../types.js';
 import { RadioButtonSelect } from '../components/shared/RadioButtonSelect.js';

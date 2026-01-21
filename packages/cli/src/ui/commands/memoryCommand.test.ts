@@ -11,15 +11,9 @@ import type { SlashCommand, CommandContext } from './types.js';
 import { createMockCommandContext } from '../../test-utils/mockCommandContext.js';
 import { MessageType } from '../types.js';
 import type { LoadedSettings } from '../../config/settings.js';
-import {
-  refreshMemory,
-  refreshServerHierarchicalMemory,
-  SimpleExtensionLoader,
-  type FileDiscoveryService,
-  showMemory,
-  addMemory,
-  listMemoryFiles,
-} from '@google/gemini-cli-core';
+import { showMemory, addMemory, listMemoryFiles } from '../../../../core/src/commands/memory.js';
+import type { FileDiscoveryService } from '../../../../core/src/services/fileDiscoveryService.js';
+import { SimpleExtensionLoader } from '../../../../core/src/utils/extensionLoader.js';
 
 vi.mock('@google/gemini-cli-core', async (importOriginal) => {
   const original =

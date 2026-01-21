@@ -5,7 +5,8 @@
  */
 
 import { useCallback, useEffect, useRef } from 'react';
-import type { Config, ResumedSessionData } from '@google/gemini-cli-core';
+import type { Config } from '../../../../core/src/config/config.js';
+import type { ResumedSessionData } from '../../../../core/src/services/chatRecordingService.js';
 import type { Part } from '@google/genai';
 import type { HistoryItemWithoutId } from '../types.js';
 import type { UseHistoryManagerReturn } from './useHistoryManager.js';

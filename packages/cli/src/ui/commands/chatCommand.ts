@@ -14,11 +14,9 @@ import type {
   SlashCommandActionReturn,
 } from './types.js';
 import { CommandKind } from './types.js';
-import {
-  decodeTagName,
-  type MessageActionReturn,
-  INITIAL_HISTORY_LENGTH,
-} from '@google/gemini-cli-core';
+import type { MessageActionReturn } from '../../../../core/src/commands/types.js';
+import { decodeTagName } from '../../../../core/src/core/logger.js';
+import { INITIAL_HISTORY_LENGTH } from '../../../../core/src/utils/environmentContext.js';
 import path from 'node:path';
 import type {
   HistoryItemWithoutId,
@@ -27,7 +25,7 @@ import type {
 } from '../types.js';
 import { MessageType } from '../types.js';
 import { exportHistoryToFile } from '../utils/historyExportUtils.js';
-import { convertToRestPayload } from '@google/gemini-cli-core';
+import { convertToRestPayload } from '../../../../core/src/utils/apiConversionUtils.js';
 
 const getSavedChatTags = async (
   context: CommandContext,

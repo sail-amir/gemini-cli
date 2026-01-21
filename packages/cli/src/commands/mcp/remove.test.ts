@@ -19,7 +19,8 @@ import { removeCommand } from './remove.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as os from 'node:os';
-import { GEMINI_DIR, debugLogger } from '@google/gemini-cli-core';
+import { debugLogger } from '../../../../core/src/utils/debugLogger.js';
+import { GEMINI_DIR } from '../../../../core/src/utils/paths.js';
 
 vi.mock('fs/promises', () => ({
   readFile: vi.fn(),

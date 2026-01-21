@@ -5,12 +5,10 @@
  */
 
 import { useState, useEffect, useCallback } from 'react';
-import {
-  type Config,
-  type CodeAssistServer,
-  UserTierId,
-  getCodeAssistServer,
-} from '@google/gemini-cli-core';
+import { getCodeAssistServer } from '../../../../core/src/code_assist/codeAssist.js';
+import type { CodeAssistServer } from '../../../../core/src/code_assist/server.js';
+import { UserTierId } from '../../../../core/src/code_assist/types.js';
+import type { Config } from '../../../../core/src/config/config.js';
 
 export interface PrivacyState {
   isLoading: boolean;

@@ -12,8 +12,9 @@ import {
   hasUserOrAssistantMessage,
   SessionError,
 } from './sessionUtils.js';
-import type { Config, MessageRecord } from '@google/gemini-cli-core';
-import { SESSION_FILE_PREFIX } from '@google/gemini-cli-core';
+import type { Config } from '../../../core/src/config/config.js';
+import type { MessageRecord } from '../../../core/src/services/chatRecordingService.js';
+import { SESSION_FILE_PREFIX } from '../../../core/src/services/chatRecordingService.js';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';

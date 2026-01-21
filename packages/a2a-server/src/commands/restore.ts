@@ -4,12 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import {
-  getCheckpointInfoList,
-  getToolCallDataSchema,
-  isNodeError,
-  performRestore,
-} from '@google/gemini-cli-core';
+import { getCheckpointInfoList, getToolCallDataSchema } from '../../../core/src/utils/checkpointUtils.js';
+import { isNodeError } from '../../../core/src/utils/errors.js';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import type {

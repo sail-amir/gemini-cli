@@ -6,13 +6,9 @@
 
 // Copied exactly from packages/cli/src/config/extension.ts, last PR #1026
 
-import {
-  GEMINI_DIR,
-  type MCPServerConfig,
-  type ExtensionInstallMetadata,
-  type GeminiCLIExtension,
-  homedir,
-} from '@google/gemini-cli-core';
+import type { MCPServerConfig, ExtensionInstallMetadata, GeminiCLIExtension } from '../../../core/src/config/config.js';
+import { homedir } from '../../../core/src/index.js';
+import { GEMINI_DIR } from '../../../core/src/utils/paths.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { logger } from '../utils/logger.js';

@@ -12,11 +12,7 @@ import {
   useTransition,
 } from 'react';
 import type { ConsoleMessageItem } from '../types.js';
-import {
-  coreEvents,
-  CoreEvent,
-  type ConsoleLogPayload,
-} from '@google/gemini-cli-core';
+import { coreEvents, CoreEvent, type ConsoleLogPayload } from '../../../../core/src/utils/events.js';
 
 export interface UseConsoleMessagesReturn {
   consoleMessages: ConsoleMessageItem[];

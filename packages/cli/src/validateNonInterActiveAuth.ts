@@ -4,13 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Config } from '@google/gemini-cli-core';
-import {
-  AuthType,
-  debugLogger,
-  OutputFormat,
-  ExitCodes,
-} from '@google/gemini-cli-core';
+import type { Config } from '../../core/src/config/config.js';
+import { AuthType } from '../../core/src/core/contentGenerator.js';
+import { OutputFormat } from '../../core/src/output/types.js';
+import { debugLogger } from '../../core/src/utils/debugLogger.js';
+import { ExitCodes } from '../../core/src/utils/exitCodes.js';
 import { USER_SETTINGS_PATH } from './config/settings.js';
 import { validateAuthMethod } from './config/auth.js';
 import { type LoadedSettings } from './config/settings.js';
