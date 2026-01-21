@@ -69,7 +69,7 @@
   },
   "devDependencies": {
     "@babel/runtime": "^7.27.6",
-    "@types/archiver": "^6.0.3",
+    "@types/archiver": "^7.0.0",
     "@types/command-exists": "^1.2.3",
     "@types/diff": "^7.0.2",
     "@types/dotenv": "^6.1.1",
